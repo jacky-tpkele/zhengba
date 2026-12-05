@@ -15,6 +15,7 @@ export default function Header() {
   const { catalog } = useCatalog();
   const [scrolled, setScrolled] = useState(false);
   const [drawer, setDrawer] = useState(false);
+  const [catalogOpen, setCatalogOpen] = useState(false);
   const plain = isPlainPath(location.pathname);
 
   useEffect(() => {
@@ -24,17 +25,30 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => { setDrawer(false); }, [location.pathname]);
+  useEffect(() => { setDrawer(false); setCatalogOpen(false); }, [location.pathname]);
+
   useEffect(() => {
     document.body.style.overflow = drawer ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [drawer]);
 
-  const over = !plain && !scrolled;
-  const cls = 'fr-header' + (over ? ' is-over' : '') + (over ? '' : ' is-scrolled');
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'Escape') { setCatalogOpen(false); setDrawer(false); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const solid = plain || scrolled || catalogOpen;
+  const cls = 'fr-header' + (solid ? ' is-scrolled' : ' is-over');
+
+  const catImage = slug => {
+    if (!catalog) return '/assets/images/placeholder.svg';
+    const first = catalog.inCat(slug).find(p => p.img && p.img[0] !== '/assets/images/placeholder.svg');
+    return (first && first.img[0]) || '/assets/images/placeholder.svg';
+  };
 
   return (
-    <header className={cls} data-component="site-header">
+    <header className={cls} data-component="site-header" onMouseLeave={() => setCatalogOpen(false)}>
       <div className="fr-w fr-hbar">
         <Link className="fr-logo" to="/" aria-label="ZHENGBA home">
           <span className="fr-logo-mark">ZB</span>
@@ -45,25 +59,19 @@ export default function Header() {
             {NAV.map(item => {
               const on = location.pathname === item.to || (item.to !== '/' && location.pathname.startsWith(item.to));
               return (
-                <li key={item.to} className={on ? 'on' : ''}>
-                  <Link to={item.to}>{item.label}{item.drop || item.mega ? <ChevronDown className="fr-caret" aria-hidden="true" /> : null}</Link>
+                <li key={item.to} className={on ? 'on' : ''}
+                    onMouseEnter={() => { if (!item.mega) setCatalogOpen(false); }}>
+                  <Link to={item.to}
+                        aria-expanded={item.mega ? catalogOpen : undefined}
+                        onMouseEnter={item.mega ? () => setCatalogOpen(true) : undefined}
+                        onClick={item.mega ? () => setCatalogOpen(false) : undefined}>
+                    {item.label}{item.drop || item.mega ? <ChevronDown className="fr-caret" aria-hidden="true" /> : null}
+                  </Link>
                   {item.drop ? (
                     <div className="fr-drop">
                       <div>
                         {item.drop.map(d => <Link key={d.to} to={d.to}>{d.label}</Link>)}
                       </div>
-                    </div>
-                  ) : null}
-                  {item.mega ? (
-                    <div className="fr-drop fr-drop-mega">
-                      {TOPS.map(t => (
-                        <div className="fr-mg-col" key={t.slug}>
-                          <Link className="fr-mg-top" to={'/products/category/' + t.slug}>{t.label}</Link>
-                          {(catalog ? catalog.subsOf(t.slug) : []).map(s => (
-                            <Link className="fr-mg-sub" key={s.slug} to={'/products/category/' + s.slug}>{s.label}</Link>
-                          ))}
-                        </div>
-                      ))}
                     </div>
                   ) : null}
                 </li>
@@ -76,11 +84,46 @@ export default function Header() {
             <button type="button" className="on" aria-current="true">EN</button>
           </div>
           <Link className="fr-btn fr-btn-p fr-hcta" to="/contact">Request a Quote</Link>
-          <button type="button" className="fr-burger" aria-label="Open menu" aria-expanded={drawer} onClick={() => setDrawer(true)}>
+          <button type="button" className="fr-burger" aria-label={'Open menu'} aria-expanded={drawer} onClick={() => setDrawer(true)}>
             <span /><span /><span />
           </button>
         </div>
       </div>
+
+      {catalogOpen ? (
+        <div className="fr-catalog" data-component="product-catalog" onMouseEnter={() => setCatalogOpen(true)}>
+          <div className="fr-w">
+            <div className="fr-cg">
+              {TOPS.map(top => {
+                const cat = catalog ? catalog.byCatSlug(top.slug) : null;
+                const subs = catalog ? catalog.subsOf(top.slug) : [];
+                return (
+                  <section className="fr-cg-col" key={top.slug}>
+                    <div className="fr-cg-head">
+                      <Link className="fr-cg-top" to={'/products/category/' + top.slug}>
+                        {top.label}
+                        {cat ? <small>{cat.count} models</small> : null}
+                      </Link>
+                      <Link className="fr-cg-all" to={'/products/category/' + top.slug}>View all →</Link>
+                    </div>
+                    <div className="fr-cg-cards">
+                      {subs.map(s => (
+                        <Link className="fr-cg-card" key={s.slug} to={'/products/category/' + s.slug}>
+                          <span className="fr-cg-img"><img src={catImage(s.slug)} alt="" loading="lazy" /></span>
+                          <span className="fr-cg-t">
+                            <b>{s.label}</b>
+                            <small>{s.count} models</small>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {drawer ? (
         <>
@@ -118,3 +161,5 @@ export default function Header() {
     </header>
   );
 }
+
+

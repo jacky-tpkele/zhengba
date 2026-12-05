@@ -2,17 +2,14 @@
 
 export const TOPS = [
   { slug: 'faucets', label: 'Faucets & Hardware' },
-  { slug: 'piping', label: 'Piping Systems' },
   { slug: 'showers', label: 'Showers' },
-  { slug: 'shower-rooms', label: 'Shower Enclosures' },
   { slug: 'accessories', label: 'Bathroom Accessories' },
-  { slug: 'ceramics', label: 'Ceramic Sanitaryware' },
 ];
 
 export const LAYERS = [
-  { no: '01', title: 'Control & Supply', slugs: ['faucets', 'piping'] },
-  { no: '02', title: 'Comfort & Experience', slugs: ['showers', 'shower-rooms'] },
-  { no: '03', title: 'Hygiene & Fixtures', slugs: ['ceramics', 'accessories'] },
+  { no: '01', title: 'Control & Supply', slugs: ['faucets'] },
+  { no: '02', title: 'Comfort & Experience', slugs: ['showers'] },
+  { no: '03', title: 'Hygiene & Fixtures', slugs: ['accessories'] },
 ];
 
 export const NAV = [
@@ -48,9 +45,6 @@ export const PER_PAGE = 24;
 
 export const CAT_BLURB = {
   faucets: 'Faucets, angle valves, ball valves, check and gate valves, hoses, shattafs, floor drains and basin wastes — the hardware that controls and delivers water through the bathroom.',
-  piping: 'Water supply and distribution piping systems for residential and project use.',
   showers: 'Shower columns, hand showers and concealed shower sets for the wet zone of the bathroom.',
-  'shower-rooms': 'Complete shower enclosure systems for bathroom projects.',
   accessories: 'Bathroom hardware accessories and vanity cabinets that finish the space.',
-  ceramics: 'Toilets, ceramic basins and bidets — the fixtures that define the hygiene zone.',
 };
