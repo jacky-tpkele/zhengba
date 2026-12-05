@@ -68,6 +68,7 @@ export default function ProductPage() {
   const top = catalog.byCatSlug(p.g);
   const imgs = p.img && p.img.length ? p.img : ['/assets/images/placeholder.svg'];
   const related = catalog.related(p, 4);
+  const seriesMeta = p.series ? catalog.seriesBySlug(p.series) : null; // seriesRowFix
 
   return (
     <>
@@ -103,11 +104,11 @@ export default function ProductPage() {
               {cat ? <Link className="fr-dt-cat" to={'/products/category/' + cat.slug}>{cat.label}</Link> : null}
               <h1>{p.n}{p.isNew ? <span className="fr-new">NEW</span> : null}</h1>
               <p className="fr-dt-sku">Model: {p.m}</p>
-              {p.pts && p.pts.length ? (
+              {(p.pts && p.pts.length) || seriesMeta ? (
                 <div className="fr-dt-points">
                   <h2>Key Points</h2>
                   <dl>
-                    {p.pts.map(([k, v]) => (
+                    {(p.pts || []).concat(seriesMeta && !(p.pts || []).some(x => x[0] === 'Series') ? [['Series', seriesMeta.name]] : []).map(([k, v]) => (
                       <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
                     ))}
                   </dl>

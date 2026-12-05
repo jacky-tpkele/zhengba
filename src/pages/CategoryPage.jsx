@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCatalog } from '../lib/catalog';
 import { TOPS, PER_PAGE, CAT_BLURB } from '../data/site';
 import Breadcrumb from '../components/common/Breadcrumb';
@@ -11,6 +11,8 @@ import { useSeo } from '../lib/seo';
 export default function CategoryPage() {
   const params = useParams();
   const slug = params.slug;
+  const [sparams] = useSearchParams();
+  const seriesF = sparams.get('series') || '';
   const page = Math.max(1, parseInt(params.page || '1', 10) || 1);
   const { catalog, loading, error } = useCatalog();
   const cat = catalog ? catalog.byCatSlug(slug) : null;
@@ -23,7 +25,11 @@ export default function CategoryPage() {
   if (catalog && !cat) return <NotFoundPage />;
   const top = cat ? catalog.byCatSlug(cat.group) : null;
   const banner = catalog && top ? catalog.site['banner-' + top.slug] : null;
-  const list = catalog ? catalog.inCat(slug) : [];
+  const rawList = catalog ? catalog.inCat(slug) : [];
+  const seriesItems = rawList.filter(p => p.series);
+  const hasSeries = seriesItems.length > 0;
+  const list = seriesF ? rawList.filter(p => p.series === seriesF) : rawList;
+  const base0 = '/products/category/' + slug;
   const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
   const items = list.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const subs = catalog && cat ? catalog.subsOf(cat.top ? cat.slug : cat.group) : [];
@@ -53,6 +59,14 @@ export default function CategoryPage() {
               <Link key={t.slug} className={cat && (cat.slug === t.slug || cat.group === t.slug && cat.top) ? 'on' : ''} to={'/products/category/' + t.slug}>{t.label}</Link>
             ))}
           </div>
+          {hasSeries ? (
+            <div className="fr-serbar" data-component="series-filter">
+              <Link className={seriesF === '' ? 'on' : ''} to={base0}>All series</Link>
+              {catalog.seriesList.filter(s => seriesItems.some(p => p.series === s.slug)).map(s => (
+                <Link key={s.slug} className={seriesF === s.slug ? 'on' : ''} to={base0 + '?series=' + s.slug}>{s.name} <span>{rawList.filter(p => p.series === s.slug).length}</span></Link>
+              ))}
+            </div>
+          ) : null}
           {subs.length ? (
             <div className="fr-pd-sub">
               <Link className={cat && cat.top ? 'on' : ''} to={'/products/category/' + (cat ? (cat.top ? cat.slug : cat.group) : '')}>All</Link>
@@ -73,7 +87,7 @@ export default function CategoryPage() {
             </div>
           )}
 
-          <Pager page={page} total={pages} base={'/products/category/' + slug} />
+          <Pager page={page} total={pages} base={'/products/category/' + slug} query={seriesF ? '?series=' + seriesF : ''} />
         </div>
       </section>
 

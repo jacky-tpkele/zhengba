@@ -18,9 +18,9 @@ function windowed(current, total) {
 /**
  * Pagination matching the reference: numbers, ellipsis, current page marker.
  */
-export default function Pager({ page, total, base }) {
+export default function Pager({ page, total, base, query }) {
   if (total <= 1) return null;
-  const url = n => (n === 1 ? base : base + '/page/' + n);
+  const qs = query || ''; const url = n => (n === 1 ? base + qs : base + '/page/' + n + qs);
   return (
     <nav className="fr-pager" aria-label="pagination" data-component="pagination">
       {page > 1 && <span><Link to={url(page - 1)} aria-label="Previous page">‹</Link></span>}

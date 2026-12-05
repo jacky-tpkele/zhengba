@@ -19,17 +19,22 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
-  const [active, setActive] = useState(TOPS[0].slug);
+  const [active, setActive] = useState('cat:' + TOPS[0].slug);
   const plain = isPlainPath(location.pathname);
 
-  const heroes = useMemo(() => {
+  const railItems = useMemo(() => {
     if (!catalog) return null;
     const m = new Map();
     for (const t of TOPS) {
       const items = catalog.inCat(t.slug);
       const hero = items.find(p => p.img && p.img[0] !== '/assets/images/placeholder.svg') || items[0] || null;
       const cat = catalog.byCatSlug(t.slug);
-      m.set(t.slug, { hero, count: cat ? cat.count : 0 });
+      m.set('cat:' + t.slug, { kind: 'cat', label: t.label, count: cat ? cat.count : 0, hero, to: '/products/category/' + t.slug, cta: 'view category' });
+    }
+    for (const s of (catalog.seriesList || [])) {
+      const items = catalog.inSeries(s.slug);
+      const hero = items.find(p => p.img && p.img[0] !== '/assets/images/placeholder.svg') || items[0] || null;
+      m.set('ser:' + s.slug, { kind: 'ser', label: s.name, count: items.length, hero, to: '/collections/' + s.slug, cta: 'view collection' });
     }
     return m;
   }, [catalog]);
@@ -57,8 +62,7 @@ export default function Header() {
   const solid = plain || scrolled || catalogOpen;
   const cls = 'fr-header' + (solid ? ' is-scrolled' : ' is-over');
   const total = catalog ? catalog.products.length : 0;
-  const act = heroes ? heroes.get(active) : null;
-  const actTop = TOPS.find(t => t.slug === active);
+  const act = railItems ? railItems.get(active) : null;
 
   return (
     <header className={cls} data-component="site-header" onMouseLeave={() => setCatalogOpen(false)}>
@@ -116,12 +120,12 @@ export default function Header() {
               <nav className="fr-xcat-list" aria-label="Product categories">
                 {TOPS.map(t => {
                   const Icon = TOPICONS[t.slug] || Droplets;
-                  const h = heroes ? heroes.get(t.slug) : null;
+                  const h = railItems ? railItems.get('cat:' + t.slug) : null;
                   return (
                     <button key={t.slug} type="button"
-                            className={'fr-xcat-item fr-xcat-item-top' + (active === t.slug ? ' on' : '')}
-                            onMouseEnter={() => setActive(t.slug)}
-                            onFocus={() => setActive(t.slug)}
+                            className={'fr-xcat-item fr-xcat-item-top' + (active === 'cat:' + t.slug ? ' on' : '')}
+                            onMouseEnter={() => setActive('cat:' + t.slug)}
+                            onFocus={() => setActive('cat:' + t.slug)}
                             onClick={() => { window.location.href = '/products/category/' + t.slug; }}>
                       <span className="fr-xcat-ico"><Icon size={22} aria-hidden="true" /></span>
                       <span className="fr-xcat-name">
@@ -132,18 +136,39 @@ export default function Header() {
                     </button>
                   );
                 })}
+                {(catalog && catalog.seriesList && catalog.seriesList.length) ? (
+                  <div className="fr-xcat-coll">
+                    <span className="fr-xcat-collhead">Shop by Collection</span>
+                    <div className="fr-xcat-chips">
+                      {catalog.seriesList.map(s => {
+                        const key = 'ser:' + s.slug;
+                        const it = railItems ? railItems.get(key) : null;
+                        return (
+                          <button key={s.slug} type="button"
+                                  className={'fr-xcat-chip' + (active === key ? ' on' : '')}
+                                  onMouseEnter={() => setActive(key)}
+                                  onFocus={() => setActive(key)}
+                                  onClick={() => { window.location.href = '/collections/' + s.slug; }}>
+                            <b>{s.name}</b>
+                            <small>{it ? it.count : s.count}</small>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
                 <p className="fr-xcat-note">Can't find what you need? We build to specification.</p>
               </nav>
 
               <div className="fr-xcat-single">
-                {act && actTop ? (
-                  <Link className="fr-xcat-fig" to={'/products/category/' + actTop.slug}>
+                {act ? (
+                  <Link className="fr-xcat-fig" to={act.to}>
                     <span className="fr-xcat-heropic">
-                      <img src={(act.hero && act.hero.img && act.hero.img[0]) || '/assets/images/placeholder.svg'} alt={(act.hero ? act.hero.n + ' ' + act.hero.m : actTop.label)} />
+                      <img src={(act.hero && act.hero.img && act.hero.img[0]) || '/assets/images/placeholder.svg'} alt={(act.hero ? act.hero.n + ' ' + act.hero.m : act.label)} />
                     </span>
                     <span className="fr-xcat-figcap">
-                      <b>{actTop.label}</b>
-                      <span className="fr-xcat-figmeta">{act.count} models — view category <ArrowRight size={14} aria-hidden="true" /></span>
+                      <b>{act.label}</b>
+                      <span className="fr-xcat-figmeta">{act.count} models — {act.cta} <ArrowRight size={14} aria-hidden="true" /></span>
                     </span>
                   </Link>
                 ) : <div className="fr-xcat-fig" />}
@@ -177,6 +202,9 @@ export default function Header() {
                           <Link className="fr-dm-sub" key={s.slug} to={'/products/category/' + s.slug}>{s.label}</Link>
                         ))}
                       </div>
+                    ))}
+                    {(catalog && catalog.seriesList || []).map(s => (
+                      <Link className="fr-dm-coll" key={s.slug} to={'/collections/' + s.slug}>{s.name} collection →</Link>
                     ))}
                   </div>
                 ) : null}

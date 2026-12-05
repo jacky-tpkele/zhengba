@@ -1,0 +1,30 @@
+[
+ {
+  "slug": "simple-shower-set",
+  "name": "Simple Series",
+  "en": "Simple Shower Set",
+  "desc": "The honest entry point: clean lines, solid build, the price point that wins shelf share in value markets.",
+  "count": 12
+ },
+ {
+  "slug": "basic-no-led",
+  "name": "Basic · No LED",
+  "en": "Basic Shower Set without LED",
+  "desc": "Full-function thermostatic comfort without electronics — the dependable volume line for project and retail orders.",
+  "count": 31
+ },
+ {
+  "slug": "premium-oem-no-led",
+  "name": "Premium OEM",
+  "en": "Brand Premium OEM (without LED)",
+  "desc": "Brand-grade finish and packaging built for distributors who sell under their own label.",
+  "count": 14
+ },
+ {
+  "slug": "smart-led",
+  "name": "Smart · LED",
+  "en": "Smart Shower Set with LED",
+  "desc": "Digital display, LED atmosphere and music shower systems — the flagship shelf of the range.",
+  "count": 10
+ }
+]

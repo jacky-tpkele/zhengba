@@ -12,6 +12,7 @@ import ShowroomPage from './pages/ShowroomPage';
 import CasesPage from './pages/CasesPage';
 import NewsPage from './pages/NewsPage';
 import ContactPage from './pages/ContactPage';
+import CollectionPage from './pages/CollectionPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function ScrollToTop() {
@@ -40,6 +41,7 @@ function App() {
             <Route path="/cases" element={<CasesPage />} />
             <Route path="/news" element={<NewsPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/collections/:slug" element={<CollectionPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
