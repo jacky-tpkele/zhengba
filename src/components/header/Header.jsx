@@ -32,10 +32,17 @@ function useProfiles(catalog) {
           byVal.set(v, (byVal.get(v) || 0) + 1);
         }
       }
+      const bonus = k => {
+        const s = k.toLowerCase();
+        if (/material|body|cartridge|ceramic|brass|finish|surface|valve|element|core|type/.test(s)) return 2;
+        if (/size|inlet|connection|thread|pressure|flow|angle|length|mount|hole|spec/.test(s)) return 1.5;
+        if (/delivery|sample|packing|moq|warranty|lead/.test(s)) return 0.2;
+        return 1;
+      };
       const keys = [...agg.entries()].map(([k, byVal]) => {
         const [topVal, n] = [...byVal.entries()].sort((a, b) => b[1] - a[1])[0];
         return { k, topVal, cover: items.length ? n / items.length : 0 };
-      }).filter(x => x.cover >= 0.4).sort((a, b) => b.cover - a.cover);
+      }).filter(x => x.cover >= 0.4).sort((a, b) => (b.cover * bonus(b.k)) - (a.cover * bonus(a.k)));
       const chips = [];
       for (const row of keys.slice(0, 3)) {
         for (const part of row.topVal.split(',')) {
