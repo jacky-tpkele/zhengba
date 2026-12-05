@@ -859,3 +859,15 @@ body { background: #F7F6F3; }
 @media (max-width: 560px) { .fr-terms-grid { grid-template-columns: 1fr; } }
 
 .fr-pcard-t .fr-new { margin-left: 8px; font-size: 10px; letter-spacing: 0.12em; transform: translateY(-1px); }
+
+/* ============ Overlay: CTA inline with caption row, dead space trimmed ============ */
+.fr-xcat { bottom: auto; border-bottom: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 24px 48px rgba(10, 8, 5, 0.35); }
+.fr-xcat-in { padding: 40px 0 34px; }
+.fr-xcat-stack { display: flex; flex-direction: column; width: 100%; }
+.fr-xcat-stack .fr-xcat-fig { align-self: center; align-self: center; height: auto; }
+.fr-xcat-stack .fr-xcat-fig .fr-xcat-heropic { aspect-ratio: 1/1; flex: none; }
+.fr-xcat-caprow { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 18px 6px 0; }
+.fr-xcat-caprow .fr-xcat-figcap { padding: 0; min-width: 0; }
+.fr-xcat-figcap:hover .fr-xcat-figmeta { color: var(--color-primary-hover); }
+.fr-xcat-cta { flex-shrink: 0; }
+@media (max-width: 1280px) { .fr-xcat-caprow { flex-wrap: wrap; } }

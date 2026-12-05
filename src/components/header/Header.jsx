@@ -162,21 +162,22 @@ export default function Header() {
 
               <div className="fr-xcat-single">
                 {act ? (
-                  <Link className="fr-xcat-fig" to={act.to}>
-                    <span className="fr-xcat-heropic">
-                      <img src={(act.hero && act.hero.img && act.hero.img[0]) || '/assets/images/placeholder.svg'} alt={(act.hero ? act.hero.n + ' ' + act.hero.m : act.label)} />
-                    </span>
-                    <span className="fr-xcat-figcap">
-                      <b>{act.label}</b>
-                      <span className="fr-xcat-figmeta">{act.count} models — {act.cta} <ArrowRight size={14} aria-hidden="true" /></span>
-                    </span>
-                  </Link>
+                  <div className="fr-xcat-stack">
+                    <Link className="fr-xcat-fig" to={act.to}>
+                      <span className="fr-xcat-heropic">
+                        <img src={(act.hero && act.hero.img && act.hero.img[0]) || '/assets/images/placeholder.svg'} alt={(act.hero ? act.hero.n + ' ' + act.hero.m : act.label)} />
+                      </span>
+                    </Link>
+                    <div className="fr-xcat-caprow">
+                      <Link className="fr-xcat-figcap" to={act.to}>
+                        <b>{act.label}</b>
+                        <span className="fr-xcat-figmeta">{act.count} models — {act.cta} <ArrowRight size={14} aria-hidden="true" /></span>
+                      </Link>
+                      <Link className="fr-btn fr-btn-p fr-xcat-cta" to="/contact">Request a Custom Solution <ArrowRight size={16} aria-hidden="true" /></Link>
+                    </div>
+                  </div>
                 ) : <div className="fr-xcat-fig" />}
               </div>
-            </div>
-
-            <div className="fr-xcat-foot">
-              <Link className="fr-btn fr-btn-p" to="/contact">Request a Custom Solution <ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
           </div>
         </div>
