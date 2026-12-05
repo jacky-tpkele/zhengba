@@ -4,19 +4,19 @@
 
 /* ============ ZHENGBA design tokens (from DESIGN.md) ============ */
 :root {
-  --color-primary: #D97E3B;
-  --color-primary-hover: #C4692A;
-  --color-primary-deep: #A85A22;
-  --color-ink: #241C15;
-  --color-text: #4A3E32;
-  --color-muted: #8A7A67;
-  --color-border: #E7DCCB;
-  --color-surface: #FFFCF7;
-  --color-surface-warm: #F4EDE2;
-  --color-surface-soft: #EFE6D8;
-  --color-overlay: rgba(26, 16, 8, 0.58);
-  --color-inverse: #FAF4EA;
-  --color-focus: #A85A22;
+  --color-primary: #B49A6E;
+  --color-primary-hover: #9C8258;
+  --color-primary-deep: #8C7445;
+  --color-ink: #1A1815;
+  --color-text: #45403A;
+  --color-muted: #8A8378;
+  --color-border: #E4E1DA;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F3F1EC;
+  --color-surface-soft: #EAE7E0;
+  --color-overlay: rgba(14, 12, 9, 0.62);
+  --color-inverse: #F5F2EC;
+  --color-focus: #8C7445;
   --color-error: #B42318;
 
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI", Roboto, "Helvetica Neue", "Helvetica Neue", Arial, sans-serif;
@@ -756,3 +756,51 @@ table.fr-pk td { color: var(--color-ink); font-weight: 600; }
 .fr-feats li:first-child { padding-top: 2px; }
 .fr-feats li:first-child::before { top: 10px; }
 .fr-feats li:last-child { border-bottom: 0; }
+
+
+/* ============================================================
+   V3 — ZHENGBA brand skin (graphite / ivory / champagne)
+   palette sampled from the official 2026 catalogue
+   ============================================================ */
+body { background: #F7F6F3; }
+::selection { background: rgba(180, 154, 110, 0.28); }
+
+/* wordmark lockup: Z H E N G B A + italic tagline */
+.fr-logo { letter-spacing: 0.09em; font-weight: 700; }
+.fr-logo b {  }
+.fr-logo .fr-logo-mark { background: var(--color-ink); color: #D8C7A5; }
+.fr-logo-wrap { display: flex; flex-direction: column; line-height: 1; }
+.fr-logo-sub { font-family: var(--font-display); font-style: italic; font-size: 12px; font-weight: 400; color: var(--color-muted); letter-spacing: 0.05em; margin-top: 4px; padding-left: 3px; }
+
+/* kicker & hero rhythm */
+.fr-shead-en, .fr-xcat-kick { letter-spacing: 0.3em; }
+.fr-hero-tag { letter-spacing: 0.46em; font-size: 12px; color: #D8C7A5; }
+.fr-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 10, 7, 0.52) 0%, rgba(12, 10, 7, 0.18) 46%, rgba(12, 10, 7, 0.72) 100%); }
+.fr-phero.has-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 10, 7, 0.46), rgba(12, 10, 7, 0.18) 45%, rgba(12, 10, 7, 0.7)); }
+
+/* interactions: champagne replaces orange where orange lingers */
+.fr-tabs a:hover, .fr-pd-sub a:hover { color: var(--color-primary-deep); }
+.fr-tabs a.on { background: var(--color-ink); border-color: var(--color-ink); color: #E9DCC4; }
+.fr-pd-sub a.on { background: var(--color-ink); color: #E9DCC4; }
+.fr-pager strong { background: var(--color-ink); border-color: var(--color-ink); color: #E9DCC4; }
+.fr-pager a:hover { border-color: var(--color-primary); color: var(--color-primary-deep); }
+.fr-new { color: var(--color-primary-deep); }
+
+/* cards */
+.fr-pcard:hover, .fr-ccard:hover { border-color: #D8C9AC; }
+.fr-stats-in b { color: var(--color-ink); border-left: 0; }
+
+/* catalogue overlay warm champagne accents */
+.fr-xcat { background: #171512; }
+.fr-xcat-item.on { background: rgba(180, 154, 110, 0.13); }
+.fr-xcat-why b, .fr-xcat-kick { color: #CBB48C; }
+
+/* buttons: outline gold for secondary on dark */
+.fr-cta .fr-btn-p { background: #B49A6E; color: #17150F; }
+.fr-cta .fr-btn-p:hover { background: #C7AE84; color: #17150F; }
+.fr-cta .fr-btn-line { border-color: rgba(245, 242, 236, 0.4); color: #F5F2EC; }
+.fr-cta-arc { color: rgba(180, 154, 110, 0.4); }
+
+/* footer */
+.fr-fcol a:hover { color: #CBB48C; }
+.fr-footer .fr-logo { color: #F5F2EC; }

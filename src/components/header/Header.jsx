@@ -65,7 +65,7 @@ export default function Header() {
       <div className="fr-w fr-hbar">
         <Link className="fr-logo" to="/" aria-label="ZHENGBA home">
           <span className="fr-logo-mark">ZB</span>
-          <span>ZHEN<b>GBA</b></span>
+          <span class="fr-logo-wrap"><span>ZHENGBA</span><small class="fr-logo-sub">Sanitary Ware</small></span>
         </Link>
         <nav className="fr-nav" aria-label="Main">
           <ul>
@@ -161,7 +161,7 @@ export default function Header() {
           <div className="fr-drawer-scrim" onClick={() => setDrawer(false)} aria-hidden="true" />
           <div className="fr-drawer" role="dialog" aria-label="Site menu">
             <div className="fr-drawer-head">
-              <span className="fr-logo"><span className="fr-logo-mark">ZB</span><span>ZHEN<b>GBA</b></span></span>
+              <span className="fr-logo"><span className="fr-logo-mark">ZB</span><span class="fr-logo-wrap"><span>ZHENGBA</span><small class="fr-logo-sub">Sanitary Ware</small></span></span>
               <button type="button" className="fr-drawer-close" aria-label="Close menu" onClick={() => setDrawer(false)}><X /></button>
             </div>
             {NAV.map(item => (

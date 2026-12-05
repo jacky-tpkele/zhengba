@@ -4,18 +4,18 @@ import CtaBand from '../components/common/CtaBand';
 import { CERTS } from '../data/site';
 
 const STEPS = [
-  ['01', 'IQC — Incoming', 'Raw brass, ceramic, ABS, cartridges and packing materials enter only after incoming inspection. Material composition of metal parts is verified lot by lot before the lot reaches the floor.'],
-  ['02', 'IPQC — In process', 'Patrol inspection at casting, machining, polishing, PVD plating and assembly. Torque, fit and appearance are checked against golden samples at fixed intervals during every run.'],
-  ['03', 'FQC — Final & packing', 'Every faucet and valve leaves with a 100 percent pressure and leak test at 16 bar, function check and packing verification against the order BOM before container loading.'],
+  ['01', 'IQC — Incoming', 'Aluminium profiles, ingots, cartridges and hardware enter only after incoming inspection — alloy composition and profile tolerances verified lot by lot.'],
+  ['02', 'IPQC — In process', 'Patrol inspection at extrusion, CNC machining, polishing, anodizing/PVD and assembly. Appearance and fit are checked against sealed samples during every run.'],
+  ['03', 'FQC — Final & packing', 'Every faucet, valve and shower unit passes individual pressure and leak testing, function check and packing verification against the order BOM before container loading.'],
 ];
 
 const TESTS = [
-  ['Pressure & burst test', 'Static pressure up to 16 bar on every unit; burst validation on samples well beyond working pressure.'],
-  ['Cartridge endurance', 'On-off cycling to 500,000 cycles on the level of faucets rated for contract use.'],
-  ['Surface & corrosion evaluation', 'Plated parts assessed for adhesion and corrosion resistance against the plating specification of each finish.'],
-  ['Flow & function check', 'Flow rate, spray pattern, diverter switching and temperature control verified per model specification.'],
-  ['Pull & torque strength', 'Hose burst, connector pull and mounting torque validated to assembly drawings.'],
-  ['Packing & transit test', 'Drop and vibration testing on retail packing and carton configurations before new packing goes live.'],
+  ['Anodizing & film integrity', 'Surface film thickness and adhesion verified on every anodizing batch — the base of the no-peeling, no-fading claim.'],
+  ['Corrosion & humidity exposure', 'Salt-spray style exposure evaluation on plated and anodized finishes against each finish specification.'],
+  ['Pressure & leak test', 'Unit-level pressure and leak testing on the final line; zero-defect packing target before shipment.'],
+  ['Cycle endurance', 'Cartridge and diverter endurance cycling on new models and sampling from production lots.'],
+  ['Freeze & scratch resistance', 'Anodized aluminium bodies tested for anti-freezing and anti-scratching behaviour for cold-climate markets.'],
+  ['Packing & transit', 'Drop and vibration checks on retail boxes and carton configurations before new packing goes live.'],
 ];
 
 export default function QualityPage() {
@@ -23,14 +23,14 @@ export default function QualityPage() {
     <>
       <PageHero
         kicker="Quality & R&D"
-        title="Quality is the first product we make."
-        lead="A three-stage quality system benchmarked to international sanitary ware testing standards — because a claim only counts when the report behind it does."
-        img="/assets/images/ph/q-hero.svg"
+        title="Quality starts at the ingot."
+        lead="Our own raw-material factory in Guizhou puts the first quality gate upstream of everyone else&apos;s — the closed loop is the quality system."
+        img="/assets/images/site/lab-v3.webp"
         crumb="Quality & R&D"
       />
       <section className="fr-sec" data-component="quality-steps">
         <div className="fr-w">
-          <SectionHead kicker="Quality system" title="Three gates before a carton is sealed" />
+          <SectionHead kicker="Quality system" title="Three gates from extrusion to export carton" />
           <div className="fr-steps">
             {STEPS.map(([n, h, p]) => (
               <div className="fr-step" key={n}>
@@ -42,19 +42,19 @@ export default function QualityPage() {
           </div>
         </div>
       </section>
-      <section className="fr-sec fr-warm" data-component="quality-lab">
+      <section className="fr-sec fr-warm" data-component="quality-material">
         <div className="fr-w fr-split">
           <div>
-            <SectionHead kicker="In-house laboratory" title="Tested here, not promised on paper" />
+            <SectionHead kicker="Material science" title="Space aluminium, engineered for wet rooms" />
             <p>
-              The factory laboratory runs the destructive and endurance program behind the catalogue:
-              pressure, endurance, corrosion, flow and packing tests are executed in-house on every new
-              model and repeated on sampling from production lots. Test reports travel with the products
-              our distributors need for tenders and code approval.
+              Space aluminium is about one-third the weight of steel with strong load and thread integrity,
+              naturally corrosion-tolerant, and finished by anodizing rather than plating alone — durable,
+              anti-freezing, anti-scratching, no peeling, no fading. It is the material reason our products
+              hold up in bathrooms from Moscow to Lagos.
             </p>
           </div>
           <div className="fr-photo">
-            <img src="/assets/images/ph/q-lab.svg" alt="Test laboratory — image slot" loading="lazy" />
+            <img src="/assets/images/site/one-v3.webp" alt="Space aluminium detail" loading="lazy" />
           </div>
         </div>
       </section>
@@ -71,24 +71,26 @@ export default function QualityPage() {
       <section className="fr-sec fr-warm" data-component="quality-rd">
         <div className="fr-w fr-split">
           <div>
-            <SectionHead kicker="Research & development" title="Six out of ten products start in our own studio" />
+            <SectionHead kicker="Research & development" title="200+ patents and a seat at the standards table" />
             <p>
-              Industrial design, mold making and product engineering sit inside the factory. More than 60
-              percent of active products were developed in-house, and 17.1 percent of the annual R&D budget
-              is invested in patented new products — the models competitors cannot quote against.
+              Our Shui Kou design studio works full-time on original products — we hold more than 200
+              patents and participate in drafting national standards for the category. Integrated digital
+              display showers, LED atmosphere control and deluxe button panels are examples of designs that
+              started on our drawing board.
             </p>
             <p>
-              New finishes, new functions and new price points ship every season, so distributors always
-              have something the local market has not seen yet.
+              Test reports and patent documentation travel with export orders whenever distributors need
+              them for tenders and code approval.
             </p>
           </div>
           <div>
-            <SectionHead kicker="Certification" title="Standards coverage" />
+            <SectionHead kicker="Recognition" title="What backs the claims" />
             <div className="fr-certs" style={{ marginTop: 0 }}>
-              {CERTS.map(c => <span key={c} style={{ color: 'var(--color-ink)', borderColor: 'var(--color-border)' }}>{c}</span>)}
+              {CERTS.map(c => <span key={c}>{c}</span>)}
             </div>
-            <p style={{ marginTop: 20, color: 'var(--color-muted)', fontSize: 14 }}>
-              Product-specific certificates and test reports are provided with export orders on request.
+            <p style={{ marginTop: 20, color: 'var(--color-muted)' }}>
+              Original design, patented structures and standards participation — listed in the catalogue
+              and verifiable on request.
             </p>
           </div>
         </div>

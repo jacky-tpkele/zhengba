@@ -5,7 +5,7 @@ const ITEMS = [
   ['Product Presentation', 'The full product range and complete store mock-ups: the three-layer product system in one visit.'],
   ['Brand Management', 'One source of truth for visual identity, product standards and packaging materials.'],
   ['Distributor Support', 'Distributor onboarding, regional market strategy and store opening programs.'],
-  ['Certification Services', 'Market-access certifications including cUPC, CE, WRAS, WaterMark and SASO.'],
+  'Certification Services', 'Patent documentation, standards conformity files and market-access support prepared with your order.',
 ];
 
 export default function ShowroomBand({ image }) {
@@ -16,7 +16,7 @@ export default function ShowroomBand({ image }) {
           <SectionHead
             kicker="Global Showroom"
             title="Global Showroom"
-            lead="The full product range and complete store mock-ups, open by appointment in Yiwu."
+            lead="The full product range and complete store mock-ups, open by appointment in Wenzhou."
           />
           <Link className="fr-btn fr-btn-line" to="/showroom">Learn More</Link>
         </div>

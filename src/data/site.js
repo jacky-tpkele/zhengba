@@ -1,4 +1,4 @@
-// Static site configuration for ZHENGBA (neutral English copy; catalog data loaded at runtime)
+// Static site configuration for ZHENGBA (facts from the official 2026 catalogue)
 
 export const TOPS = [
   { slug: 'faucets', label: 'Faucets & Hardware' },
@@ -25,26 +25,26 @@ export const NAV = [
 ];
 
 export const STATS = [
-  { b: '175', s: 'countries and regions served' },
-  { b: '50+', s: 'countries and regions with local brand operators' },
-  { b: '600+', s: 'overseas brand stores and brand zones' },
-  { b: '5,811', s: 'active SKUs across the range' },
-  { b: '52,000 m²', s: 'total floor area across two production bases' },
+  { b: '2012', s: 'founded in Wenzhou, Zhejiang' },
+  { b: '50,000 m²', s: 'two production bases (Wenzhou + Guizhou)' },
+  { b: '500+', s: 'full-time employees' },
+  { b: '200+', s: 'patents, participating in national standards' },
+  { b: '20', s: 'self-managed offices across China' },
 ];
 
-export const CERTS = ['cUPC', 'CE', 'WRAS', 'WaterMark', 'SASO'];
+export const CERTS = ['200+ Patents', 'National Standards', 'Original Design', 'Space Aluminium', 'Closed-Loop Industry Chain'];
 
 export const QNUMS = [
-  { b: '16 bar', s: 'Pipe pressure test limit' },
-  { b: '500,000 cycles', s: 'Faucet cartridge on-off endurance' },
-  { b: '17.1%', s: 'Of the R&D budget invested in patented new products' },
-  { b: '60%+', s: 'Of active products developed in-house' },
+  { b: '200+', s: 'Patents held, incl. design & utility patents' },
+  { b: '1/3', s: 'Weight of steel — space aluminium is lightweight yet strong' },
+  { b: '50M+', s: 'RMB invested in production infrastructure' },
+  { b: '100%', s: 'Of orders run through the three-stage quality system' },
 ];
 
 export const PER_PAGE = 24;
 
 export const CAT_BLURB = {
-  faucets: 'Faucets, angle valves, ball valves, check and gate valves, hoses, shattafs, floor drains and basin wastes — the hardware that controls and delivers water through the bathroom.',
-  showers: 'Shower columns, hand showers and concealed shower sets for the wet zone of the bathroom.',
+  faucets: 'Basin faucets, kitchen faucets, bathtub mixers, valves, hoses, shattafs, floor drains and basin wastes — the hardware that controls and delivers water through the bathroom.',
+  showers: 'Shower columns, hand showers and concealed shower sets — space aluminium shower systems for the wet zone.',
   accessories: 'Bathroom hardware accessories and vanity cabinets that finish the space.',
 };

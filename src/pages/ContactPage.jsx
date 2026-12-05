@@ -88,8 +88,8 @@ export default function ContactPage() {
             </div>
             <div className="fr-info" style={{ marginBottom: 16 }}>
               <h4>Headquarters</h4>
-              <p>Yiwu, Zhejiang, China</p>
-              <small>Full address and showroom directions will be published here.</small>
+              <p>Wenzhou, Zhejiang, China</p>
+              <small>No. 515 Binhai 15th Road, Longwan District, Wenzhou City, Zhejiang Province, China</small>
             </div>
             <div className="fr-photo">
               <img src="/assets/images/ph/ct-map.svg" alt="Location map — image slot" loading="lazy" />

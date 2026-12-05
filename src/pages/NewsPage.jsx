@@ -20,7 +20,7 @@ export default function NewsPage() {
           <SectionHead kicker="Featured" title="Next announcement" />
           <div className="fr-split" style={{ alignItems: 'stretch' }}>
             <div className="fr-photo">
-              <img src="/assets/images/ph/nw-feature.svg" alt="Featured story — image slot" loading="lazy" />
+              <img src="/assets/images/site/news-feature-v3.webp" alt="ZHENGBA featured story" loading="lazy" />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <span className="fr-shead-en">Story in preparation</span>

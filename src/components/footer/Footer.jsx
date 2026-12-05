@@ -11,11 +11,11 @@ export default function Footer() {
       <div className="fr-w">
         <div className="fr-fcols">
           <div className="fr-fbrand">
-            <span className="fr-logo"><span className="fr-logo-mark">ZB</span><span>ZHEN<b>GBA</b></span></span>
+            <span className="fr-logo"><span className="fr-logo-mark">ZB</span><span class="fr-logo-wrap"><span>ZHENGBA</span><small class="fr-logo-sub">Sanitary Ware</small></span></span>
             <p>
-              ZHENGBA is a bathroom hardware manufacturer founded in 2004, covering product R&amp;D,
-              industrial design, production, quality control and global trade — a one-stop water-space
-              supplier from in-wall piping to visible fixtures.
+              ZHENGBA (Wenzhou Zhengba Sanitary Ware Co., Ltd.) is a comprehensive sanitary ware enterprise founded in 2012 —
+              R&amp;D, original design, production and sales of high-end space aluminium sanitary ware,
+              with a closed industrial loop from aluminium raw material to finished product.
             </p>
           </div>
           <div className="fr-fcol">
@@ -41,7 +41,7 @@ export default function Footer() {
       <div className="fr-fbar">
         <div className="fr-w fr-fbar-in">
           <span>© {new Date().getFullYear()} ZHENGBA. All rights reserved.</span>
-          <span>{catCount !== null ? catCount + ' categories' : ''} · {skuCount !== null ? skuCount + ' models online' : ''} · Since 2004</span>
+          <span>{catCount !== null ? catCount + ' categories' : ''} · {skuCount !== null ? skuCount + ' models online' : ''} · Since 2012</span>
         </div>
       </div>
     </footer>

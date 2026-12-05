@@ -7,11 +7,11 @@ export default function Hero({ image }) {
       <section className="fr-hero" data-component="hero-section">
         <img className="fr-hero-img" src={image || '/assets/images/placeholder.svg'} alt="" fetchPriority="high" />
         <div className="fr-w fr-hero-in">
-          <span className="fr-hero-tag">ZHENGBA · Since 2004</span>
-          <h1>Made with precision. Connecting homes worldwide.</h1>
+          <span className="fr-hero-tag">Z H E N G B A · Sanitary Ware</span>
+          <h1>Minimal lines. Luxurious space.</h1>
           <p>
-            A bathroom hardware manufacturer with 22 years of export experience. The whole water space
-            — from the pipes inside the wall to the fixtures you see — ships under one brand: ZHENGBA.
+            High-end space aluminium sanitary ware from our own factories in Wenzhou and Guizhou —
+            an industry closed-loop from raw aluminium to finished product, trusted across five continents.
           </p>
           <div className="fr-hero-btns">
             <Link className="fr-btn fr-btn-p" to="/products">Browse Products</Link>

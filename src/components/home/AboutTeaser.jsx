@@ -9,15 +9,15 @@ export default function AboutTeaser({ image }) {
           <img src={image || '/assets/images/placeholder.svg'} alt="ZHENGBA manufacturing" loading="lazy" />
         </div>
         <div className="fr-about-txt">
-          <SectionHead kicker="About ZHENGBA" title="A bathroom hardware factory with 22 years of foreign trade experience" />
+          <SectionHead kicker="About ZHENGBA" title="A leader of China space aluminium sanitary ware" />
           <p>
-            ZHENGBA is a comprehensive sanitary hardware manufacturer integrating product R&amp;D,
-            industrial design, mold making, precision production, quality control, global trade and
-            brand operation — a one-stop sanitary ware solution supplier founded in 2004.
+            Founded in 2012 and headquartered in Wenzhou, ZHENGBA is committed to R&amp;D, original design,
+            professional production and sales of high-end aluminium sanitary ware — more than 50 million yuan
+            invested, 500+ employees and 50,000 m² across two production bases.
           </p>
           <p>
-            The range covers 36 categories and thousands of SKUs, sold in 175 countries and regions,
-            with local brand operators in more than 50 of them.
+            From basin faucets and kitchen faucets to shower systems and hardware pendants, our space aluminium
+            collections ship to Russia, Southeast Asia, Africa, the Middle East and South America.
           </p>
           <Link className="fr-link" to="/about">About ZHENGBA →</Link>
         </div>

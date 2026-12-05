@@ -7,7 +7,7 @@ const FN = [
   ['Product presentation', 'The full catalogue in physical form — faucets, valves, showers, accessories and cabinets, staged by category and price tier.'],
   ['Brand management', 'One source of truth for visual identity, display standards, packaging and promotional material for every operator.'],
   ['Distributor support', 'Onboarding, range selection for your market, store layout planning and opening programs, run with you before the first container.'],
-  ['Certification services', 'Market-access documentation: cUPC, CE, WRAS, WaterMark and SASO files prepared alongside your order.'],
+  'Certification services', 'Patent files, standards documentation and market-access support prepared alongside your order.',
 ];
 
 const ZONES = ['sh-1', 'sh-2', 'sh-3', 'sh-4'];
@@ -18,7 +18,7 @@ export default function ShowroomPage() {
       <PageHero
         kicker="Global Showroom"
         title="The catalogue you can turn on."
-        lead="Our showroom in Yiwu stages the complete range with working water and light — the fastest way to build a container plan, or a store plan."
+        lead="Our showroom in Wenzhou stages the complete range with working water and light — the fastest way to build a container plan, or a store plan."
         img="/assets/images/ph/sh-hero.svg"
         crumb="Global Showroom"
       />
@@ -70,7 +70,7 @@ export default function ShowroomPage() {
           <div className="fr-info3">
             <div className="fr-info">
               <h4>Location</h4>
-              <p>Yiwu, Zhejiang, China</p>
+              <p>Wenzhou, Zhejiang, China</p>
               <small>Detailed address will be published — use the contact page to arrange directions.</small>
             </div>
             <div className="fr-info">
