@@ -4,26 +4,27 @@
 
 /* ============ ZHENGBA design tokens (from DESIGN.md) ============ */
 :root {
-  --color-primary: #F39447;
-  --color-primary-hover: #DD7C2E;
-  --color-primary-deep: #B8631F;
-  --color-ink: #1D2125;
-  --color-text: #454B52;
-  --color-muted: #7A8087;
-  --color-border: #ECE8E1;
-  --color-surface: #FFFFFF;
-  --color-surface-warm: #FBF9F6;
-  --color-surface-soft: #F5F1EB;
-  --color-overlay: rgba(12, 20, 22, 0.58);
-  --color-inverse: #FFFFFF;
-  --color-focus: #B8631F;
+  --color-primary: #D97E3B;
+  --color-primary-hover: #C4692A;
+  --color-primary-deep: #A85A22;
+  --color-ink: #241C15;
+  --color-text: #4A3E32;
+  --color-muted: #8A7A67;
+  --color-border: #E7DCCB;
+  --color-surface: #FFFCF7;
+  --color-surface-warm: #F4EDE2;
+  --color-surface-soft: #EFE6D8;
+  --color-overlay: rgba(26, 16, 8, 0.58);
+  --color-inverse: #FAF4EA;
+  --color-focus: #A85A22;
   --color-error: #B42318;
 
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI", Roboto, "Helvetica Neue", "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", "Songti SC", serif;
 
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 22px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
   --radius-pill: 999px;
 
   --space-xs: 4px;  --space-sm: 8px;  --space-md: 16px; --space-lg: 24px; --space-xl: 32px;
@@ -31,7 +32,7 @@
   --gutter: 52px;
   --grid-gap: 24px;
 
-  --shadow-float: 0 8px 28px rgba(29, 33, 37, 0.08);
+  --shadow-float: 0 10px 30px rgba(60, 42, 24, 0.10);
   --header-h: 92px;
 }
 
@@ -584,3 +585,65 @@ button { font-family: inherit; }
   .fr-xcat-single .fr-xcat-fig { width: 100%; max-width: 420px; height: auto; }
   .fr-xcat-single .fr-xcat-fig .fr-xcat-heropic { aspect-ratio: 1/1; }
 }
+
+/* ============================================================
+   V2 reskin — Warm Limestone editorial (direction A)
+   ============================================================ */
+body { background: #FAF6F0; color: var(--color-text); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.005em; color: var(--color-ink); }
+
+/* wordmark stays sans — brand lock */
+.fr-logo, .fr-drawer-head .fr-logo { font-family: var(--font-body); letter-spacing: 0.005em; }
+
+/* header on warm paper */
+.fr-header { background: rgba(255, 252, 247, 0.96); }
+.fr-header.is-scrolled { box-shadow: 0 1px 0 var(--color-border), 0 12px 28px rgba(60, 42, 24, 0.07); }
+
+/* hero: warmer scrim, editorial serif scale */
+.fr-hero { min-height: 740px; }
+.fr-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26, 16, 8, 0.46) 0%, rgba(26, 16, 8, 0.14) 44%, rgba(26, 16, 8, 0.64) 100%); }
+.fr-hero h1 { color: #FBF5EC; font-size: clamp(44px, 5.2vw, 66px); line-height: 1.08; }
+.fr-hero p { color: rgba(251, 245, 236, 0.88); }
+.fr-phero.has-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,16,8,.40), rgba(26,16,8,.66)); }
+.fr-phero.has-img::after { background: linear-gradient(180deg, rgba(26, 16, 8, 0.40), rgba(26, 16, 8, 0.14) 45%, rgba(26, 16, 8, 0.66)); }
+.fr-phero h1 { color: #FBF5EC; font-size: clamp(36px, 4vw, 52px); }
+
+/* editorial kicker rhythm */
+.fr-shead-en, .fr-xcat-kick { letter-spacing: 0.24em; color: var(--color-primary-deep); }
+.fr-shead p { color: var(--color-text); }
+
+/* buttons: espresso solid as primary; terracotta stays interactive accent */
+.fr-btn-p { background: var(--color-ink); color: #FAF4EA; }
+.fr-btn-p:hover { background: #3A2E21; }
+
+/* stats / cards on warm paper */
+.fr-stats-in, .fr-pcard, .fr-ccard { background: var(--color-surface); }
+.fr-stats-in { border-color: var(--color-border); }
+.fr-stats-in b { color: var(--color-primary-deep); }
+.fr-pcard, .fr-ccard { border:  border: 1px solid var(--color-border); }
+.fr-pcard:hover, .fr-ccard:hover { box-shadow: 0 16px 36px rgba(60, 42, 24, 0.12); }
+
+/* listing accents */
+.fr-tabs a.on { color: #2B1F12; }
+.fr-pager strong { color: #2B1F12; border-color: var(--color-primary); }
+
+/* quality + footer share the espresso surface */
+.fr-q, .fr-footer, .fr-press { background: var(--color-ink); }
+
+/* CTA band: editorial espresso with terracotta action */
+.fr-cta-in { background: var(--color-ink); }
+.fr-cta h2 { color: #F6EFE3; }
+.fr-cta p { color: rgba(246, 239, 227, 0.72); }
+.fr-cta .fr-btn-p { background: var(--color-primary); color: #241C15; }
+.fr-cta .fr-btn-p:hover { background: #C4692A; color: #FFF8EF; }
+.fr-cta .fr-btn-line { border-color: rgba(246, 239, 227, 0.45); color: #F6EFE3; }
+.fr-cta-arc { color: rgba(217, 126, 59, 0.38); }
+
+/* catalogue overlay already on --color-ink; polish caption */
+.fr-xcat-figcap b { font-family: var(--font-display); }
+.fr-xcat-top h2 { color: #F6EFE3; }
+.fr-xcat-item.on { background: rgba(217, 126, 59, 0.12); }
+
+/* detail page paper */
+.fr-dt { background: #FAF6F0; }
+.fr-dt-points dl > div { border-bottom-color: var(--color-border); }
