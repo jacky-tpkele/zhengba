@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import PageHero from '../components/common/PageHero';
 import SectionHead from '../components/common/SectionHead';
+import TermsBand from '../components/common/TermsBand';
 
 const PURPOSES = ['General inquiry', 'Quotation', 'Sample request', 'Showroom visit', 'Project / BoQ'];
 
@@ -99,6 +100,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <TermsBand />
     </>
   );
 }

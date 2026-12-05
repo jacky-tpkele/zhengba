@@ -12,7 +12,7 @@ export default function ProductCard({ product }) {
         <img src={src} alt={product.n + ' ' + product.m} loading="lazy" />
       </div>
       <div className="fr-pcard-t">
-        <h3>{product.n}</h3>
+        <h3>{product.n}{product.isNew ? <span className="fr-new">NEW</span> : null}</h3>
         <small>{product.m}</small>
       </div>
     </Link>

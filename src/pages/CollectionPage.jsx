@@ -4,6 +4,7 @@ import { useSeo } from '../lib/seo';
 import Breadcrumb from '../components/common/Breadcrumb';
 import ProductCard from '../components/common/ProductCard';
 import CtaBand from '../components/common/CtaBand';
+import TermsBand from '../components/common/TermsBand';
 import NotFoundPage from './NotFoundPage';
 
 export default function CollectionPage() {
@@ -47,6 +48,7 @@ export default function CollectionPage() {
           </p>
         </div>
       </section>
+      <TermsBand />
       <CtaBand />
     </>
   );

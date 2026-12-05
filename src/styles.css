@@ -843,3 +843,19 @@ body { background: #F7F6F3; }
 .fr-coll-meta > span { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
 .fr-coll-note { margin-top: 30px; font-size: 14.5px; color: var(--color-muted); }
 .fr-coll-note a { color: var(--color-primary-deep); font-weight: 700; }
+/* ============ Commercial terms band ============ */
+.fr-terms { padding: 76px 0; background: var(--color-surface-warm); border-top: 1px solid var(--color-border); }
+.fr-terms-head { max-width: 640px; margin-bottom: 40px; }
+.fr-terms-head h2 { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; margin-top: 8px; }
+.fr-terms-head p { margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: var(--color-text); }
+.fr-terms-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.fr-terms-item { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 28px 24px; transition: border-color 0.2s ease, transform 0.2s ease; }
+.fr-terms-item:hover { border-color: var(--color-primary); transform: translateY(-3px); }
+.fr-terms-ico { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: rgba(180, 154, 110, 0.14); color: var(--color-primary-deep); margin-bottom: 16px; }
+.fr-terms-item b { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
+.fr-terms-item strong { display: block; font-family: var(--font-display); font-size: 22px; color: var(--color-ink); margin: 6px 0 9px; }
+.fr-terms-item p { margin: 0; font-size: 13.5px; font-size: 13.5px; line-height: 1.6; color: var(--color-text); }
+@media (max-width: 980px) { .fr-terms-grid { grid-template-columns: repeat(2, 1fr); } .fr-terms { padding: 56px 0; } }
+@media (max-width: 560px) { .fr-terms-grid { grid-template-columns: 1fr; } }
+
+.fr-pcard-t .fr-new { margin-left: 8px; font-size: 10px; letter-spacing: 0.12em; transform: translateY(-1px); }
