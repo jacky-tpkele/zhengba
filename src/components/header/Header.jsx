@@ -41,8 +41,9 @@ function useProfiles(catalog) {
       };
       const keys = [...agg.entries()].map(([k, byVal]) => {
         const [topVal, n] = [...byVal.entries()].sort((a, b) => b[1] - a[1])[0];
-        return { k, topVal, cover: items.length ? n / items.length : 0 };
-      }).filter(x => x.cover >= 0.4).sort((a, b) => (b.cover * bonus(b.k)) - (a.cover * bonus(a.k)));
+        const has = items.filter(p => (p.pts || []).some(([kk]) => kk === k)).length;
+        return { k, topVal, cover: items.length ? has / items.length : 0 };
+      }).filter(x => x.cover >= 0.3).sort((a, b) => (b.cover * bonus(b.k)) - (a.cover * bonus(a.k)));
       const chips = [];
       for (const row of keys.slice(0, 3)) {
         for (const part of row.topVal.split(',')) {
