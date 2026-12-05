@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "siteId": "jujfmmabotlgvr6i",
+  "siteIdSyncStatus": "synced",
+  "name": "zhengba",
+  "kind": "react-vite",
+  "devCommand": "vite",
+  "buildCommand": "vite build",
+  "outputDir": "dist",
+  "entry": "index.html",
+  "databaseUrl": "",
+  "createdBy": "accio-site-builder",
+  "createdAt": "2026-12-05T01:32:38.621Z"
+}

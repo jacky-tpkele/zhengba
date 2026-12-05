@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowRight, Share2, Check } from 'lucide-react';
+import { useCatalog } from '../lib/catalog';
+import Breadcrumb from '../components/common/Breadcrumb';
+import ProductCard from '../components/common/ProductCard';
+import SectionHead from '../components/common/SectionHead';
+import CtaBand from '../components/common/CtaBand';
+
+function Share({ label }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const onDoc = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('mousedown', onDoc);
+    return () => document.removeEventListener('mousedown', onDoc);
+  }, []);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch (e) { setCopied(false); }
+  };
+  const native = async () => {
+    if (navigator.share) { try { await navigator.share({ title: label, url: window.location.href }); } catch (e) { /* cancelled */ } }
+    else setOpen(false);
+  };
+  return (
+    <div className="fr-share" ref={ref}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        <Share2 size={16} aria-hidden="true" /> Share
+      </button>
+      {open ? (
+        <div className="fr-share-pop">
+          <button type="button" onClick={copy}>{copied ? <span><Check size={14} style={{display:'inline'}} /> Link copied</span> : 'Copy link'}</button>
+          <button type="button" onClick={native}>Share…</button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export default function ProductPage() {
+  const params = useParams();
+  const { catalog, loading, error } = useCatalog();
+  const [pic, setPic] = useState(0);
+  useEffect(() => { setPic(0); }, [params.slug]);
+  if (error) return <div className="fr-w fr-ph"><p>Failed to load catalog: {error}</p></div>;
+  if (loading) return <div className="fr-w fr-ph" style={{ paddingTop: 160 }}><p>Loading product…</p></div>;
+  const p = catalog.byProdSlug(params.slug);
+  if (!p) return (
+    <div className="fr-w fr-ph" style={{ paddingTop: 160 }}>
+      <div className="fr-ph-card">
+        <h2>Product not found</h2>
+        <p>The model you are looking for is not in the online catalog.</p>
+        <Link className="fr-btn fr-btn-p" to="/products">Browse Products</Link>
+      </div>
+    </div>
+  );
+  const cat = p.c ? catalog.byCatSlug(p.c) : null;
+  const top = catalog.byCatSlug(p.g);
+  const imgs = p.img && p.img.length ? p.img : ['/assets/images/placeholder.svg'];
+  const related = catalog.related(p, 4);
+
+  return (
+    <>
+      <section className="fr-dt" data-component="product-detail">
+        <div className="fr-w">
+          <div className="fr-dt-crumb">
+            <Breadcrumb
+              dark={false}
+              items={[
+                { to: '/products', label: 'Products' },
+                ...(top && cat ? [{ to: '/products/category/' + top.slug, label: top.label }] : []),
+                ...(cat ? [{ to: '/products/category/' + cat.slug, label: cat.label }] : []),
+                { label: p.n },
+              ]}
+            />
+          </div>
+          <div className="fr-dt-top">
+            <div>
+              <div className="fr-dt-pic">
+                <img src={imgs[Math.min(pic, imgs.length - 1)]} alt={p.n + ' ' + p.m} />
+              </div>
+              {imgs.length > 1 ? (
+                <div className="fr-dt-thumbs" role="tablist" aria-label="Product images">
+                  {imgs.map((u, i) => (
+                    <button key={u} type="button" role="tab" aria-selected={i === pic} aria-label={'Image ' + (i + 1)} className={i === pic ? 'on' : ''} onClick={() => setPic(i)}>
+                      <img src={u} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+            <div>
+              {cat ? <Link className="fr-dt-cat" to={'/products/category/' + cat.slug}>{cat.label}</Link> : null}
+              <h1>{p.n}</h1>
+              <p className="fr-dt-sku">Model: {p.m}</p>
+              {p.pts && p.pts.length ? (
+                <div className="fr-dt-points">
+                  <h2>Key Points</h2>
+                  <dl>
+                    {p.pts.map(([k, v]) => (
+                      <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                    ))}
+                  </dl>
+                </div>
+              ) : null}
+              <div className="fr-dt-btns">
+                <Link className="fr-btn fr-btn-p" to={'/contact?product=' + encodeURIComponent(p.n + ' ' + p.m)}>
+                  Request a Quote <ArrowRight aria-hidden="true" />
+                </Link>
+                <Link className="fr-btn fr-btn-line" to={cat ? '/products/category/' + cat.slug : '/products'}>More in this Category</Link>
+                <Share label={p.n + ' ' + p.m} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {related.length ? (
+        <section className="fr-sec fr-warm" data-component="related-products">
+          <div className="fr-w">
+            <SectionHead kicker="Related Products" title="Related Products" center />
+            <div className="fr-pgrid">
+              {related.map(r => <ProductCard key={r.s} product={r} />)}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <CtaBand />
+    </>
+  );
+}
