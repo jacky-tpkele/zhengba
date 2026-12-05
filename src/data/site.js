@@ -13,6 +13,7 @@ export const LAYERS = [
 ];
 
 export const NAV = [
+  { to: '/', label: 'Home' },
   { to: '/about', label: 'About', drop: [
     { to: '/about', label: 'Company Profile' },
     { to: '/quality', label: 'Quality & R&D' },
