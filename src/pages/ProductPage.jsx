@@ -114,12 +114,16 @@ export default function ProductPage() {
             </div>
           </div>
 
-          {p.desc || p.pk ? (
+          {p.descList || p.desc || p.pk ? (
             <div className="fr-dt-more" data-component="product-details">
-              {p.desc ? (
+              {p.descList || p.desc ? (
                 <div className="fr-dt-feat">
                   <span className="fr-shead-en">Product Details</span>
-                  <p>{p.desc}</p>
+                  {p.descList ? (
+                    <ul className="fr-feats">
+                      {p.descList.map((f, i) => <li key={i}>{f}</li>)}
+                    </ul>
+                  ) : <p>{p.desc}</p>}
                 </div>
               ) : null}
               {p.pk ? (

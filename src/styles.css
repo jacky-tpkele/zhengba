@@ -747,3 +747,12 @@ table.fr-pk th, table.fr-pk td { text-align: left; padding: 10px 6px; border-bot
 table.fr-pk th { font-weight: 600; color: var(--color-muted); width: 46%; font-size: 13.5px; }
 table.fr-pk td { color: var(--color-ink); font-weight: 600; }
 @media (max-width: 1080px) { .fr-dt-more { grid-template-columns: 1fr; gap: 36px; } }
+
+
+/* feature bullet list in product details */
+.fr-feats { list-style: none; margin: 0; padding: 0; }
+.fr-feats li { position: relative; padding: 11px 0 11px 26px; border-bottom: 1px solid var(--color-border); font-size: 15px; line-height: 1.65; color: var(--color-ink); }
+.fr-feats li::before { content: ""; position: absolute; left: 0; top: 19px; width: 12px; height: 3px; border-radius: 2px; background: var(--color-primary); }
+.fr-feats li:first-child { padding-top: 2px; }
+.fr-feats li:first-child::before { top: 10px; }
+.fr-feats li:last-child { border-bottom: 0; }
