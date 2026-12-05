@@ -7,6 +7,7 @@ import { useCatalog } from '../../lib/catalog';
 const SOLID_PREFIXES = ['/about', '/quality', '/showroom', '/cases', '/news', '/contact'];
 
 function isPlainPath(pathname) {
+  if (/^\/products\/[^/]+$/.test(pathname)) return true; // product detail: light page top, solid header
   return SOLID_PREFIXES.some(p => pathname === p || pathname.startsWith(p + '/'));
 }
 
