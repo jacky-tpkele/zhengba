@@ -8,7 +8,9 @@ import ShowroomBand from '../components/home/ShowroomBand';
 import NewsBand from '../components/home/NewsBand';
 import CtaBand from '../components/common/CtaBand';
 
+import { useSeo } from '../lib/seo';
 export default function HomePage() {
+  useSeo({ title: "ZHENGBA — Space Aluminium Sanitary Ware | Faucets, Showers & Accessories", desc: "Wenzhou Zhengba Sanitary Ware Co., Ltd. — high-end space aluminium faucets, showers and bathroom hardware since 2012." });
   const { catalog, loading, error } = useCatalog();
   const site = catalog ? catalog.site : {};
   if (error) return <div className="fr-w fr-ph"><p>Failed to load catalog: {error}</p></div>;

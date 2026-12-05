@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, Share2, Check } from 'lucide-react';
 import { useCatalog } from '../lib/catalog';
+import { useSeo, siteOrigin } from '../lib/seo';
 import Breadcrumb from '../components/common/Breadcrumb';
 import ProductCard from '../components/common/ProductCard';
 import SectionHead from '../components/common/SectionHead';
@@ -43,9 +44,17 @@ export default function ProductPage() {
   const { catalog, loading, error } = useCatalog();
   const [pic, setPic] = useState(0);
   useEffect(() => { setPic(0); }, [params.slug]);
+  const p = catalog ? catalog.byProdSlug(params.slug) : null;
+  const seoCat = p && catalog ? (p.c ? catalog.byCatSlug(p.c) : catalog.byCatSlug(p.g)) : null;
+  const alias = catalog && !p ? catalog.aliasOf(params.slug) : null;
+  useSeo({
+    title: p ? p.m + ' ' + p.n + (seoCat ? ' — ' + seoCat.label : '') + ' | ZHENGBA' : undefined,
+    desc: p ? (p.descList && p.descList.length ? p.descList.slice(0, 2).join('. ') : (p.n + ' ' + p.m + ' by ZHENGBA' + (seoCat ? ', ' + seoCat.label : ''))) : undefined,
+    path: '/products/' + (p ? p.s : params.slug),
+  });
   if (error) return <div className="fr-w fr-ph"><p>Failed to load catalog: {error}</p></div>;
   if (loading) return <div className="fr-w fr-ph" style={{ paddingTop: 160 }}><p>Loading product…</p></div>;
-  const p = catalog.byProdSlug(params.slug);
+  if (alias) return <Navigate to={'/products/' + alias} replace />;
   if (!p) return (
     <div className="fr-w fr-ph" style={{ paddingTop: 160 }}>
       <div className="fr-ph-card">
@@ -154,6 +163,19 @@ export default function ProductPage() {
         </section>
       ) : null}
 
+      <script type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'http://schema.org',
+            '@type': 'Product',
+            name: p.n + ' ' + p.m,
+            sku: p.m,
+            brand: { '@type': 'Brand', name: 'ZHENGBA' },
+            image: [siteOrigin() + (p.img && p.img[0] ? p.img[0] : '/assets/images/placeholder.svg')],
+            category: seoCat ? seoCat.label : undefined,
+            description: p.descList && p.descList.length ? p.descList.slice(0, 2).join('. ') : p.n + ' ' + p.m + ' by ZHENGBA',
+          }),
+        }} />
       <CtaBand />
     </>
   );

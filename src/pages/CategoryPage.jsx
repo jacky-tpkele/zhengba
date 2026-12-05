@@ -5,15 +5,22 @@ import Breadcrumb from '../components/common/Breadcrumb';
 import ProductCard from '../components/common/ProductCard';
 import Pager from '../components/common/Pager';
 import CtaBand from '../components/common/CtaBand';
+import NotFoundPage from './NotFoundPage';
+import { useSeo } from '../lib/seo';
 
 export default function CategoryPage() {
   const params = useParams();
   const slug = params.slug;
   const page = Math.max(1, parseInt(params.page || '1', 10) || 1);
   const { catalog, loading, error } = useCatalog();
-  if (error) return <div className="fr-w fr-ph"><p>Failed to load catalog: {error}</p></div>;
-
   const cat = catalog ? catalog.byCatSlug(slug) : null;
+  useSeo({
+    title: cat ? cat.label + ' — Products | ZHENGBA Sanitary Ware' : undefined,
+    desc: cat ? CAT_BLURB[cat.top ? cat.slug : cat.group] : undefined,
+    path: '/products/category/' + slug,
+  });
+  if (error) return <div className="fr-w fr-ph"><p>Failed to load catalog: {error}</p></div>;
+  if (catalog && !cat) return <NotFoundPage />;
   const top = cat ? catalog.byCatSlug(cat.group) : null;
   const banner = catalog && top ? catalog.site['banner-' + top.slug] : null;
   const list = catalog ? catalog.inCat(slug) : [];
@@ -24,7 +31,7 @@ export default function CategoryPage() {
   return (
     <>
       <section className="fr-phero has-img" data-component="page-banner">
-        <img className="fr-phero-img" src={banner || (catalog && catalog.site['hero-products']) || '/assets/images/placeholder.svg'} alt="" fetchPriority="high" />
+        <img className="fr-phero-img" src={banner || (catalog && catalog.site['hero-products']) || '/assets/images/placeholder.svg'} alt="" fetchpriority="high" />
         <div className="fr-w fr-phero-in">
           <h1>{cat ? cat.label : 'Category'}</h1>
           <p>{cat ? CAT_BLURB[cat.top ? cat.slug : cat.group] : ''}</p>

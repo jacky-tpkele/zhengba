@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 
+import { useSeo } from '../lib/seo';
 export default function NotFoundPage() {
+  useSeo({ title: "Page Not Found | ZHENGBA" });
   return (
     <section className="fr-ph" style={{ paddingTop: 180 }}>
       <div className="fr-w">

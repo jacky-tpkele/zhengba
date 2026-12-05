@@ -15,6 +15,7 @@ export async function loadCatalog() {
     fetchJson('/data/categories.json'),
     fetchJson('/data/sitemaps.json'),
   ]);
+  const aliases = await fetchJson('/data/aliases.json').catch(() => ({}));
   const byCatSlug = new Map(cats.map(c => [c.slug, c]));
   const byProdSlug = new Map(list.map(p => [p.s, p]));
   const inCat = new Map();
@@ -33,6 +34,7 @@ export async function loadCatalog() {
     byCatSlug: s => byCatSlug.get(s),
     catLabel: s => (byCatSlug.get(s) ? byCatSlug.get(s).label : null),
     byProdSlug: s => byProdSlug.get(s),
+    aliasOf: s => (aliases && aliases[s]) || null,
     inCat: s => inCat.get(s) || [],
     subsOf: top => cats.filter(c => !c.top && c.group === top),
     related(p, n) {

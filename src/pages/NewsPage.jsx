@@ -5,7 +5,9 @@ import { Link } from 'react-router-dom';
 
 const TOPICS = ['Company', 'Products', 'Certification', 'Exhibitions', 'Markets'];
 
+import { useSeo } from '../lib/seo';
 export default function NewsPage() {
+  useSeo({ title: "Newsroom | ZHENGBA Sanitary Ware", desc: "New models, certifications, exhibitions and market openings from ZHENGBA." });
   return (
     <>
       <PageHero

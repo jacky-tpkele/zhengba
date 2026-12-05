@@ -18,7 +18,9 @@ const TESTS = [
   ['Packing & transit', 'Drop and vibration checks on retail boxes and carton configurations before new packing goes live.'],
 ];
 
+import { useSeo } from '../lib/seo';
 export default function QualityPage() {
+  useSeo({ title: "Quality & R&D — 200+ Patents | ZHENGBA", desc: "Three-stage quality system, in-house testing capabilities and space aluminium material science." });
   return (
     <>
       <PageHero

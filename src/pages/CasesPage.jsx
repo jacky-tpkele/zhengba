@@ -16,7 +16,9 @@ const CASES = [
   ['ca-1', 'Hospitality', 'Case study — Central Africa hotel group', 'Contract faucets and showers for a graded hotel group, supplied with certification dossier for code approval.'],
 ];
 
+import { useSeo } from '../lib/seo';
 export default function CasesPage() {
+  useSeo({ title: "Projects — Hospitality, Residential & Retail | ZHENGBA", desc: "Where ZHENGBA works: hotel programs, apartment projects, brand stores and institutional washrooms." });
   return (
     <>
       <PageHero

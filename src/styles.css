@@ -635,7 +635,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .fr-cta h2 { color: #F6EFE3; }
 .fr-cta p { color: rgba(246, 239, 227, 0.72); }
 .fr-cta .fr-btn-p { background: var(--color-primary); color: #241C15; }
-.fr-cta .fr-btn-p:hover { background: #C4692A; color: #FFF8EF; }
+.fr-cta .fr-btn-p:hover { background: #C7AE84; color: #FFF8EF; }
 .fr-cta .fr-btn-line { border-color: rgba(246, 239, 227, 0.45); color: #F6EFE3; }
 .fr-cta-arc { color: rgba(217, 126, 59, 0.38); }
 
@@ -804,3 +804,7 @@ body { background: #F7F6F3; }
 /* footer */
 .fr-fcol a:hover { color: #CBB48C; }
 .fr-footer .fr-logo { color: #F5F2EC; }
+
+/* skip link */
+.fr-skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: #171512; color: #F5F2EC; padding: 10px 18px; border-radius: 0 0 10px 0; font-size: 14px; }
+.fr-skip:focus { left: 0; }

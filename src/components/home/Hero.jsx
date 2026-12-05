@@ -5,7 +5,7 @@ export default function Hero({ image }) {
   return (
     <>
       <section className="fr-hero" data-component="hero-section">
-        <img className="fr-hero-img" src={image || '/assets/images/placeholder.svg'} alt="" fetchPriority="high" />
+        <img className="fr-hero-img" src={image || '/assets/images/placeholder.svg'} alt="" fetchpriority="high" />
         <div className="fr-w fr-hero-in">
           <span className="fr-hero-tag">Z H E N G B A · Sanitary Ware</span>
           <h1>Minimal lines. Luxurious space.</h1>

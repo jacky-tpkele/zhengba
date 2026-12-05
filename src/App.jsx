@@ -25,8 +25,9 @@ function App() {
     <Router>
       <div className="min-h-screen flex flex-col">
         <ScrollToTop />
+        <a className="fr-skip" href="#main">Skip to content</a>
         <Header />
-        <main className="flex-grow" style={{ minHeight: '60vh' }}>
+        <main id="main" className="flex-grow" style={{ minHeight: '60vh' }}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/products" element={<ProductsPage />} />

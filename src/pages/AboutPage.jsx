@@ -19,12 +19,14 @@ const ADV = [
 ];
 
 
+import { useSeo } from '../lib/seo';
 export default function AboutPage() {
+  useSeo({ title: "About ZHENGBA — Wenzhou Manufacturer Since 2012", desc: "Company profile: two production bases, 50,000 m2, 500+ employees, 200+ patents and the space aluminium closed loop." });
   return (
     <>
       <PageHero
         kicker="About ZHENGBA"
-        title="A leader of China space aluminium sanitary ware."
+        title="One of China&apos;s leaders in space aluminium sanitary ware."
         lead="Founded 2012 · Wenzhou, Zhejiang. R&D, original design, professional production and sales of high-end aluminium sanitary ware — one closed industrial loop from raw aluminium to finished product."
         img="/assets/images/site/factory-a-v3.webp"
         crumb="About"
@@ -37,7 +39,7 @@ export default function AboutPage() {
               ZHENGBA (Wenzhou Zhengba Sanitary Ware Co., Ltd.) is a comprehensive sanitary ware enterprise
               committed to R&amp;D, original design, professional production and sales of high-end space
               aluminium sanitary. Headquartered in Wenzhou with more than 50 million RMB invested, we are
-              recognised as a leader of China&apos;s aluminium sanitary ware products.
+              recognised among China&apos;s leading aluminium sanitary ware producers.
             </p>
             <p>
               The Wenzhou factory covers 20,000+ m² with 500+ full-time employees; the Guizhou industrial

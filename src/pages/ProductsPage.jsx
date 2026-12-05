@@ -5,7 +5,9 @@ import Breadcrumb from '../components/common/Breadcrumb';
 import SectionHead from '../components/common/SectionHead';
 import CtaBand from '../components/common/CtaBand';
 
+import { useSeo } from '../lib/seo';
 export default function ProductsPage() {
+  useSeo({ title: "Products — Full Catalogue | ZHENGBA Sanitary Ware", desc: "Browse the complete ZHENGBA range: faucets, valves, showers, hoses, drains, accessories and vanity cabinets." });
   const { catalog, loading } = useCatalog();
   const site = catalog ? catalog.site : {};
   const subs = catalog ? catalog.cats.filter(c => !c.top && c.count > 0) : [];
@@ -13,7 +15,7 @@ export default function ProductsPage() {
   return (
     <>
       <section className="fr-phero has-img" data-component="page-banner">
-        <img className="fr-phero-img" src={site['hero-products'] || '/assets/images/placeholder.svg'} alt="" fetchPriority="high" />
+        <img className="fr-phero-img" src={site['hero-products'] || '/assets/images/placeholder.svg'} alt="" fetchpriority="high" />
         <div className="fr-w fr-phero-in">
           <h1>Products</h1>
           <p>The full ZHENGBA water-space system: three layers, from the hardware that controls water to the fixtures that finish the room.</p>

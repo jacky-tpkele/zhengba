@@ -9,7 +9,7 @@ export default function AboutTeaser({ image }) {
           <img src={image || '/assets/images/placeholder.svg'} alt="ZHENGBA manufacturing" loading="lazy" />
         </div>
         <div className="fr-about-txt">
-          <SectionHead kicker="About ZHENGBA" title="A leader of China space aluminium sanitary ware" />
+          <SectionHead kicker="About ZHENGBA" title="One of China&apos;s leaders in space aluminium sanitary ware" />
           <p>
             Founded in 2012 and headquartered in Wenzhou, ZHENGBA is committed to R&amp;D, original design,
             professional production and sales of high-end aluminium sanitary ware — more than 50 million yuan

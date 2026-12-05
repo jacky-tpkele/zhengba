@@ -5,7 +5,9 @@ import SectionHead from '../components/common/SectionHead';
 
 const PURPOSES = ['General inquiry', 'Quotation', 'Sample request', 'Showroom visit', 'Project / BoQ'];
 
+import { useSeo } from '../lib/seo';
 export default function ContactPage() {
+  useSeo({ title: "Contact ZHENGBA — Wenzhou, China", desc: "Send an inquiry: quotations, samples, showroom visits and project BoQ support. Reply within 2 business days." });
   const location = useLocation();
   const product = new URLSearchParams(location.search).get('product');
   const [form, setForm] = useState({ name: '', company: '', country: '', email: '', purpose: PURPOSES[0], message: product ? `We are interested in ${product}. Please send the specification and quotation.` : '' });

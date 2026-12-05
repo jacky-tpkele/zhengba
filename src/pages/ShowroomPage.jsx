@@ -12,7 +12,9 @@ const FN = [
 
 const ZONES = ['sh-1', 'sh-2', 'sh-3', 'sh-4'];
 
+import { useSeo } from '../lib/seo';
 export default function ShowroomPage() {
+  useSeo({ title: "Global Showroom — Wenzhou | ZHENGBA", desc: "The full ZHENGBA range staged with working water and light, open by appointment in Wenzhou." });
   return (
     <>
       <PageHero
