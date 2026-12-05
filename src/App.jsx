@@ -6,7 +6,12 @@ import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import CategoryPage from './pages/CategoryPage';
 import ProductPage from './pages/ProductPage';
-import PlaceholderPage from './pages/PlaceholderPage';
+import AboutPage from './pages/AboutPage';
+import QualityPage from './pages/QualityPage';
+import ShowroomPage from './pages/ShowroomPage';
+import CasesPage from './pages/CasesPage';
+import NewsPage from './pages/NewsPage';
+import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function ScrollToTop() {
@@ -28,12 +33,12 @@ function App() {
             <Route path="/products/category/:slug" element={<CategoryPage />} />
             <Route path="/products/category/:slug/page/:page" element={<CategoryPage />} />
             <Route path="/products/:slug" element={<ProductPage />} />
-            <Route path="/about" element={<PlaceholderPage page="about" />} />
-            <Route path="/quality" element={<PlaceholderPage page="quality" />} />
-            <Route path="/showroom" element={<PlaceholderPage page="showroom" />} />
-            <Route path="/cases" element={<PlaceholderPage page="cases" />} />
-            <Route path="/news" element={<PlaceholderPage page="news" />} />
-            <Route path="/contact" element={<PlaceholderPage page="contact" />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/quality" element={<QualityPage />} />
+            <Route path="/showroom" element={<ShowroomPage />} />
+            <Route path="/cases" element={<CasesPage />} />
+            <Route path="/news" element={<NewsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
