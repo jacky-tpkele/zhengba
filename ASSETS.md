@@ -23,3 +23,7 @@ Mode: user-provided (reuse permitted). The user confirmed on 2026-12-05 that fir
 ## V3 — Quote-sheet import (2026-12-05)
 
 92 products added from the user's own 产品报价表.xlsx (user-confirmed ownership): 92 WEBP main images extracted row-anchored from the workbook into /assets/images/products/zb*.webp; data source /_quote/excel-data.json. 4 extension-pipe option rows skipped (not SKUs). Model rule: ZB + original number; collisions ZB4312/ZB4303 -> ZB4312B/ZB4303B. New subcategory kitchen-faucets added. Mapping report: /上架对照表.csv.
+
+## V3 — catalogue-derived brand skin (2026-12-05)
+
+Palette sampled programmatically from the user's own 2026 catalogue PDF (graphite #1A1815 / ivory #F7F6F3 / champagne #B49A6E derived from the #1A1A1A+#AB9975 luxury spreads). 9 photographs extracted from the catalogue (user-owned) -> /assets/images/site/*-v3.webp: hero-home (amber interior lifestyle), about/factory (HQ campus x2), one (space-aluminium brand still), showroom (process strip), lab (honours wall), team (Zhengba College), news-feature. Company facts on About/Quality/Contact/Footer replaced with catalogue-verified data (2012, Wenzhou, 20,000+30,000 m2, 500+ employees, 20 offices, 200+ patents, national standards, real address Longwan District).
