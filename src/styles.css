@@ -552,9 +552,9 @@ button { font-family: inherit; }
 .fr-xcat-item-top .fr-xcat-name b { font-size: 18px; }
 .fr-xcat-item-top .fr-xcat-ico { width: 46px; height: 46px; }
 .fr-xcat-single { display: flex; justify-content: center; align-items: stretch; }
-.fr-xcat-single .fr-xcat-hero { width: 520px; height: 100%; min-height: 280px; min-width: 0; display: flex; flex-direction: column; }
-.fr-xcat-single .fr-xcat-heropic { flex: 1 1 auto; width: 100%; height: auto; aspect-ratio: auto; min-height: 0; }
-.fr-xcat-single .fr-xcat-heropic img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+
+
+
 .fr-xcat-herobar small { color: var(--color-primary-deep); }
 @media (max-width: 1080px) {
   .fr-xcat-body-slim { grid-template-columns: 1fr; }
@@ -567,8 +567,20 @@ button { font-family: inherit; }
 
 /* catalogue card fills viewport edge-to-edge: no white gutters */
 @media (max-width: 1080px) {
-  .fr-xcat-single .fr-xcat-hero { width: 100%; max-width: 560px; height: auto; }
-  .fr-xcat-single .fr-xcat-heropic { aspect-ratio: 1/1; }
+  
+  
 }
 
-
+/* catalogue figure: compact 360 window, caption below the image */
+.fr-xcat-single .fr-xcat-fig { width: 360px; min-width: 260px; height: 100%; min-height: 300px; display: flex; flex-direction: column; }
+.fr-xcat-single .fr-xcat-fig .fr-xcat-heropic { flex: 1 1 auto; width: 100%; height: auto; aspect-ratio: auto; min-height: 0; border-radius: 16px; overflow: hidden; background: var(--color-surface); }
+.fr-xcat-single .fr-xcat-fig .fr-xcat-heropic img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; transition: transform 0.4s ease; }
+.fr-xcat-single .fr-xcat-fig:hover .fr-xcat-heropic img { transform: scale(1.03); }
+.fr-xcat-figcap { display: inline-block; padding: 18px 6px 0; }
+.fr-xcat-figcap b { display: block; font-size: 18px; color: #fff; font-weight: 700; letter-spacing: -0.01em; }
+.fr-xcat-figmeta { display: inline-block; gap: 8px; align-items: center; margin-top: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-primary); }
+.fr-xcat-fig:hover .fr-xcat-figmeta { color: var(--color-primary-hover); }
+@media (max-width: 1080px) {
+  .fr-xcat-single .fr-xcat-fig { width: 100%; max-width: 420px; height: auto; }
+  .fr-xcat-single .fr-xcat-fig .fr-xcat-heropic { aspect-ratio: 1/1; }
+}

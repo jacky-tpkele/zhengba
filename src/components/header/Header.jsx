@@ -135,16 +135,16 @@ export default function Header() {
 
               <div className="fr-xcat-single">
                 {act && actTop ? (
-                  <Link className="fr-xcat-hero" to={'/products/category/' + actTop.slug}>
+                  <Link className="fr-xcat-fig" to={'/products/category/' + actTop.slug}>
                     <span className="fr-xcat-heropic">
                       <img src={(act.hero && act.hero.img && act.hero.img[0]) || '/assets/images/placeholder.svg'} alt={(act.hero ? act.hero.n + ' ' + act.hero.m : actTop.label)} />
                     </span>
-                    <span className="fr-xcat-herobar">
+                    <span className="fr-xcat-figcap">
                       <b>{actTop.label}</b>
-                      <small>{act.count} models — view category →</small>
+                      <span className="fr-xcat-figmeta">{act.count} models — view category <ArrowRight size={14} aria-hidden="true" /></span>
                     </span>
                   </Link>
-                ) : <div className="fr-xcat-hero" />}
+                ) : <div className="fr-xcat-fig" />}
               </div>
             </div>
 
