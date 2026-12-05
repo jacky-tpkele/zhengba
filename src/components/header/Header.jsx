@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, X, ArrowRight, Droplets, Wrench, CircleDot, Waves, Link2, SprayCan, ShowerHead, Bath, LayoutGrid, Box, Zap, ShieldCheck, Gauge } from 'lucide-react';
+import { ChevronDown, X, ArrowRight, Droplets, ShowerHead, LayoutGrid } from 'lucide-react';
 import { NAV, TOPS } from '../../data/site';
 import { useCatalog } from '../../lib/catalog';
 
@@ -10,54 +10,7 @@ function isPlainPath(pathname) {
   return SOLID_PREFIXES.some(p => pathname === p || pathname.startsWith(p + '/'));
 }
 
-const ICONS = {
-  'single-handle-faucets': Droplets, 'dual-handle-faucets': Droplets, 'sensor-faucets': Zap, 'water-taps': Droplets,
-  'angle-valves': Wrench, 'ball-valves': CircleDot, 'check-gate-valves': ShieldCheck, 'floor-drains': Waves,
-  'basin-drains': Waves, 'hoses': Link2, 'shattafs': SprayCan, 'lift-shower-sets': ShowerHead,
-  'shower-heads': ShowerHead, 'concealed-showers': Bath, 'bathroom-accessories': LayoutGrid, 'bathroom-cabinets': Box,
-};
-
-function useProfiles(catalog) {
-  return useMemo(() => {
-    if (!catalog) return null;
-    const map = new Map();
-    for (const cat of catalog.cats) {
-      const items = catalog.inCat(cat.slug);
-      const withImg = items.find(p => p.img && p.img[0] !== '/assets/images/placeholder.svg');
-      const agg = new Map();
-      for (const p of items) {
-        for (const [k, v] of (p.pts || [])) {
-          if (!agg.has(k)) agg.set(k, new Map());
-          const byVal = agg.get(k);
-          byVal.set(v, (byVal.get(v) || 0) + 1);
-        }
-      }
-      const bonus = k => {
-        const s = k.toLowerCase();
-        if (/material|body|cartridge|ceramic|brass|finish|surface|valve|element|core|type/.test(s)) return 2;
-        if (/size|inlet|connection|thread|pressure|flow|angle|length|mount|hole|spec/.test(s)) return 1.5;
-        if (/delivery|sample|packing|moq|warranty|lead/.test(s)) return 0.2;
-        return 1;
-      };
-      const keys = [...agg.entries()].map(([k, byVal]) => {
-        const [topVal, n] = [...byVal.entries()].sort((a, b) => b[1] - a[1])[0];
-        const has = items.filter(p => (p.pts || []).some(([kk]) => kk === k)).length;
-        return { k, topVal, cover: items.length ? has / items.length : 0 };
-      }).filter(x => x.cover >= 0.3).sort((a, b) => (b.cover * bonus(b.k)) - (a.cover * bonus(a.k)));
-      const chips = [];
-      for (const row of keys.slice(0, 3)) {
-        for (const part of row.topVal.split(',')) {
-          const t = part.trim();
-          if (t && t.length <= 16 && !chips.includes(t)) chips.push(t);
-          if (chips.length >= 4) break;
-        }
-        if (chips.length >= 4) break;
-      }
-      map.set(cat.slug, { hero: withImg || items[0] || null, models: items.slice(0, 5), whys: keys.slice(0, 4), chips });
-    }
-    return map;
-  }, [catalog]);
-}
+const TOPICONS = { faucets: Droplets, showers: ShowerHead, accessories: LayoutGrid };
 
 export default function Header() {
   const location = useLocation();
@@ -65,9 +18,20 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
-  const [active, setActive] = useState(null);
-  const profiles = useProfiles(catalog);
+  const [active, setActive] = useState(TOPS[0].slug);
   const plain = isPlainPath(location.pathname);
+
+  const heroes = useMemo(() => {
+    if (!catalog) return null;
+    const m = new Map();
+    for (const t of TOPS) {
+      const items = catalog.inCat(t.slug);
+      const hero = items.find(p => p.img && p.img[0] !== '/assets/images/placeholder.svg') || items[0] || null;
+      const cat = catalog.byCatSlug(t.slug);
+      m.set(t.slug, { hero, count: cat ? cat.count : 0 });
+    }
+    return m;
+  }, [catalog]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -89,18 +53,11 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  useEffect(() => {
-    if (catalogOpen && !active && catalog) {
-      const first = catalog.cats.find(c => !c.top && c.count > 0);
-      if (first) setActive(first.slug);
-    }
-  }, [catalogOpen, catalog, active]);
-
   const solid = plain || scrolled || catalogOpen;
   const cls = 'fr-header' + (solid ? ' is-scrolled' : ' is-over');
   const total = catalog ? catalog.products.length : 0;
-  const act = active && profiles ? profiles.get(active) : null;
-  const actCat = catalog && active ? catalog.byCatSlug(active) : null;
+  const act = heroes ? heroes.get(active) : null;
+  const actTop = TOPS.find(t => t.slug === active);
 
   return (
     <header className={cls} data-component="site-header" onMouseLeave={() => setCatalogOpen(false)}>
@@ -116,8 +73,7 @@ export default function Header() {
               return (
                 <li key={item.to} className={on ? 'on' : ''}
                     onMouseEnter={() => { if (!item.mega) setCatalogOpen(false); }}>
-                  <Link to={item.to}
-                        onMouseEnter={item.mega ? () => setCatalogOpen(true) : undefined}>
+                  <Link to={item.to} onMouseEnter={item.mega ? () => setCatalogOpen(true) : undefined}>
                     {item.label}{item.drop || item.mega ? <ChevronDown className="fr-caret" aria-hidden="true" /> : null}
                   </Link>
                   {item.drop ? (
@@ -154,75 +110,41 @@ export default function Header() {
               <span className="fr-xcat-hint">Select a category →</span>
             </div>
 
-            <div className="fr-xcat-body">
+            <div className="fr-xcat-body fr-xcat-body-slim">
               <nav className="fr-xcat-list" aria-label="Product categories">
-                {TOPS.map(top => (
-                  <div className="fr-xcat-group" key={top.slug}>
-                    <span className="fr-xcat-gtop">{top.label}</span>
-                    {catalog ? catalog.subsOf(top.slug).map(s => {
-                      const Icon = ICONS[s.slug] || CircleDot;
-                      return (
-                        <button key={s.slug} type="button"
-                                className={'fr-xcat-item' + (active === s.slug ? ' on' : '')}
-                                onMouseEnter={() => setActive(s.slug)}
-                                onFocus={() => setActive(s.slug)}
-                                onClick={() => { window.location.href = '/products/category/' + s.slug; }}>
-                          <span className="fr-xcat-ico"><Icon size={20} aria-hidden="true" /></span>
-                          <span className="fr-xcat-name">
-                            <b>{s.label}</b>
-                            <small>{s.count} models</small>
-                          </span>
-                          <ArrowRight className="fr-xcat-go" size={16} aria-hidden="true" />
-                        </button>
-                      );
-                    }) : null}
-                  </div>
-                ))}
+                {TOPS.map(t => {
+                  const Icon = TOPICONS[t.slug] || Droplets;
+                  const h = heroes ? heroes.get(t.slug) : null;
+                  return (
+                    <button key={t.slug} type="button"
+                            className={'fr-xcat-item fr-xcat-item-top' + (active === t.slug ? ' on' : '')}
+                            onMouseEnter={() => setActive(t.slug)}
+                            onFocus={() => setActive(t.slug)}
+                            onClick={() => { window.location.href = '/products/category/' + t.slug; }}>
+                      <span className="fr-xcat-ico"><Icon size={22} aria-hidden="true" /></span>
+                      <span className="fr-xcat-name">
+                        <b>{t.label}</b>
+                        <small>{h ? h.count : 0} models</small>
+                      </span>
+                      <ArrowRight className="fr-xcat-go" size={16} aria-hidden="true" />
+                    </button>
+                  );
+                })}
                 <p className="fr-xcat-note">Can't find what you need? We build to specification.</p>
               </nav>
 
-              <div className="fr-xcat-detail">
-                {act && actCat ? (
-                  <>
-                    <Link className="fr-xcat-hero" to={'/products/' + (act.hero ? act.hero.s : actCat.slug)}>
-                      <span className="fr-xcat-heropic">
-                        <img src={(act.hero && act.hero.img && act.hero.img[0]) || '/assets/images/placeholder.svg'} alt={(act.hero ? act.hero.n + ' ' + act.hero.m : actCat.label)} />
-                      </span>
-                      <span className="fr-xcat-herobar">
-                        <b>{act.hero ? act.hero.n : actCat.label}</b>
-                        <small>{act.hero ? act.hero.m : ''} / {actCat.label}</small>
-                      </span>
-                    </Link>
-
-                    <div className="fr-xcat-col">
-                      <h4>Models in {actCat.label}</h4>
-                      {act.models.map(p => (
-                        <Link className="fr-xcat-mrow" key={p.s} to={'/products/' + p.s}>
-                          <span><b>{p.m}</b><small>{p.n}</small></span>
-                          <ArrowRight size={15} aria-hidden="true" />
-                        </Link>
-                      ))}
-                      <Link className="fr-xcat-viewall" to={'/products/category/' + actCat.slug}>View all {actCat.count} models →</Link>
-                    </div>
-
-                    <div className="fr-xcat-col">
-                      <h4>Why {actCat.label}</h4>
-                      {act.whys.length ? act.whys.map((w, i) => (
-                        <div className="fr-xcat-why" key={w.k}>
-                          <b>0{i + 1}</b>
-                          <span><strong>{w.k}</strong><small>{w.topVal.length > 52 ? w.topVal.slice(0, 52) + '…' : w.topVal}</small></span>
-                        </div>
-                      )) : (
-                        <div className="fr-xcat-why"><b>01</b><span><strong>{actCat.count} models online</strong><small>Full range published in this category</small></span></div>
-                      )}
-                      {act.chips.length ? (
-                        <div className="fr-xcat-chips">
-                          {act.chips.map(t => <span key={t}>{t}</span>)}
-                        </div>
-                      ) : null}
-                    </div>
-                  </>
-                ) : <div className="fr-xcat-col"><h4>Loading…</h4></div>}
+              <div className="fr-xcat-single">
+                {act && actTop ? (
+                  <Link className="fr-xcat-hero" to={'/products/category/' + actTop.slug}>
+                    <span className="fr-xcat-heropic">
+                      <img src={(act.hero && act.hero.img && act.hero.img[0]) || '/assets/images/placeholder.svg'} alt={(act.hero ? act.hero.n + ' ' + act.hero.m : actTop.label)} />
+                    </span>
+                    <span className="fr-xcat-herobar">
+                      <b>{actTop.label}</b>
+                      <small>{act.count} models — view category →</small>
+                    </span>
+                  </Link>
+                ) : <div className="fr-xcat-hero" />}
               </div>
             </div>
 
