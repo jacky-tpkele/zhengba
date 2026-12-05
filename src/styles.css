@@ -871,3 +871,22 @@ body { background: #F7F6F3; }
 .fr-xcat-figcap:hover .fr-xcat-figmeta { color: var(--color-primary-hover); }
 .fr-xcat-cta { flex-shrink: 0; }
 @media (max-width: 1280px) { .fr-xcat-caprow { flex-wrap: wrap; } }
+
+/* ============ Catalog overlay recolored to the warm hero palette ============ */
+.fr-xcat { background: radial-gradient(1150px 540px at 84% -12%, rgba(205, 172, 138, 0.16), rgba(205, 172, 138, 0) 62%), linear-gradient(180deg, #2B1C12 0%, #221510 46%, #1C110C 100%); }
+.fr-xcat-top { border-bottom: 1px solid rgba(205, 172, 138, 0.22); }
+.fr-xcat-body-slim .fr-xcat-list { border-right: 1px solid rgba(205, 172, 138, 0.18); }
+.fr-xcat-coll { border-top: none; border-top: 1px solid rgba(205, 172, 138, 0.20); }
+.fr-xcat-hint { color: rgba(237, 220, 196, 0.55); }
+.fr-xcat-item:hover { background: rgba(205, 172, 138, 0.08); }
+.fr-xcat-ico { border-color: rgba(205, 172, 138, 0.30); color: rgba(237, 220, 196, 0.80); }
+.fr-xcat-name small { color: rgba(237, 220, 196, 0.58); }
+.fr-xcat-note { color: rgba(237, 220, 196, 0.55); }
+.fr-xcat-collhead { color: rgba(237, 220, 196, 0.50); }
+.fr-xcat-chip { border-color: rgba(205, 172, 138, 0.30); color: rgba(237, 220, 196, 0.85); }
+.fr-xcat-chip small { color: rgba(237, 220, 196, 0.50); }
+.fr-xcat-chip:hover { border-color: rgba(205,172,138,0.7); border-color: rgba(205, 172, 138, 0.70); color: #fff; }
+.fr-xcat-chip.on { border-color: #C49F79; border-color: #C49F79; background: rgba(205, 172, 138, 0.16); }
+.fr-xcat-item.on { background: rgba(205, 172, 138, 0.14); border-left-color: #C49F79; }
+.fr-xcat-item.on .fr-xcat-ico { border-color: #C49F79; color: #DDBE93; }
+.fr-xcat-go, .fr-xcat-mrow:hover b { color: #DDBE93; }
