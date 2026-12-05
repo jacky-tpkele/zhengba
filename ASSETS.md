@@ -19,3 +19,7 @@ Mode: user-provided (reuse permitted). The user confirmed on 2026-12-05 that fir
 - 1 remote product photo (lift-shower-set `.../CqoACmrti5yAMVDQAAA9LTQ_1x8080.jpg`) returns an error on the origin; that reference is remapped to `placeholder.svg` in `/data/products.json`.
 - FIRMER wordmark logo asset is intentionally NOT copied; the ZHENGBA wordmark is rendered in code. QR codes from the reference footer are omitted.
 - Catalog data: `/data/products.json` (799 models, YLN→ZB applied to model codes and slugs) and `/data/categories.json` (25 categories: 6 top + 19 published subcategories).
+
+## V3 — Quote-sheet import (2026-12-05)
+
+92 products added from the user's own 产品报价表.xlsx (user-confirmed ownership): 92 WEBP main images extracted row-anchored from the workbook into /assets/images/products/zb*.webp; data source /_quote/excel-data.json. 4 extension-pipe option rows skipped (not SKUs). Model rule: ZB + original number; collisions ZB4312/ZB4303 -> ZB4312B/ZB4303B. New subcategory kitchen-faucets added. Mapping report: /上架对照表.csv.

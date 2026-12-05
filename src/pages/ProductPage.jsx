@@ -92,7 +92,7 @@ export default function ProductPage() {
             </div>
             <div>
               {cat ? <Link className="fr-dt-cat" to={'/products/category/' + cat.slug}>{cat.label}</Link> : null}
-              <h1>{p.n}</h1>
+              <h1>{p.n}{p.isNew ? <span className="fr-new">NEW</span> : null}</h1>
               <p className="fr-dt-sku">Model: {p.m}</p>
               {p.pts && p.pts.length ? (
                 <div className="fr-dt-points">
@@ -113,6 +113,29 @@ export default function ProductPage() {
               </div>
             </div>
           </div>
+
+          {p.desc || p.pk ? (
+            <div className="fr-dt-more" data-component="product-details">
+              {p.desc ? (
+                <div className="fr-dt-feat">
+                  <span className="fr-shead-en">Product Details</span>
+                  <p>{p.desc}</p>
+                </div>
+              ) : null}
+              {p.pk ? (
+                <div className="fr-dt-pack">
+                  <span className="fr-shead-en">Packing &amp; Delivery</span>
+                  <table className="fr-pk">
+                    <tbody>
+                      {Object.entries(p.pk).map(([k, v]) => (
+                        <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </section>
 
