@@ -890,3 +890,29 @@ body { background: #F7F6F3; }
 .fr-xcat-item.on { background: rgba(205, 172, 138, 0.14); border-left-color: #C49F79; }
 .fr-xcat-item.on .fr-xcat-ico { border-color: #C49F79; color: #DDBE93; }
 .fr-xcat-go, .fr-xcat-mrow:hover b { color: #DDBE93; }
+
+/* ============ Quality & R&D — closed loop ============ */
+.fr-lead { padding: 92px 0 26px; }
+.fr-lead-in { max-width: 880px; margin: 0 auto; text-align: center; }
+.fr-lead-quote { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.32; color: var(--color-ink); margin: 16px 0 0; }
+.fr-lead-quote em { color: var(--color-primary-deep); }
+.fr-lead-sub { margin: 22px auto 0; max-width: 660px; font-size: 15.5px; line-height: 1.75; color: var(--color-text); }
+.fr-loop { padding: 64px 0 36px; }
+.fr-loop-row { display: grid; grid-template-columns: 1.08fr 1fr; gap: 64px; align-items: center; padding: 58px 0; position: relative; }
+.fr-loop-row + .fr-loop-row { border-top: 1px solid var(--color-border); }
+.fr-loop-row + .fr-loop-row { border-top: 1px solid var(--color-border); }
+.fr-loop-row.flip .fr-loop-media { order: 2; }
+.fr-loop-media { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-card); }
+.fr-loop-media img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform 0.6s ease; }
+.fr-loop-row:hover .fr-loop-media img { transform: scale(1.03); }
+.fr-loop-ch { position: absolute; top: 14px; left: 14px; padding: 6px 13px; border-radius: 999px; background: rgba(26, 24, 21, 0.74); color: #DDBE93; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; backdrop-filter: blur(4px); }
+.fr-loop-body { padding: 8px 0; }
+.fr-loop-num { display: block; font-family: var(--font-display); font-size: 68px; line-height: 1; color: rgba(180, 154, 110, 0.30); }
+.fr-loop-body h3 { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 10px 0 14px; }
+.fr-loop-body p { font-size: 15px; line-height: 1.78; color: var(--color-text); max-width: 56ch; margin: 0; }
+.fr-loop-meter { display: inline-block; margin-top: 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: var(--color-muted); }
+@media (max-width: 980px) {
+  .fr-loop-row { grid-template-columns: 1fr; gap: 26px; padding: 44px 0; }
+  .fr-loop-row.flip .fr-loop-media { order: 0; }
+  .fr-loop-num { font-size: 52px; }
+}
