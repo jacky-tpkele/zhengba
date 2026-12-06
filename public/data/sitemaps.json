@@ -1,6 +1,6 @@
 {
   "hero-home": "/assets/images/site/hero-home-v3.webp",
-  "about": "/assets/images/site/01-showroom-overview.webp",
+  "about": "/assets/images/site/about-faucet-finishes.webp",
   "showroom": "/assets/images/site/global-showroom-panorama.webp",
   "hero-products": "/assets/images/site/01-showroom-overview.webp",
   "banner-faucets": "/assets/images/site/04-faucets-and-accessories.webp",
@@ -16,5 +16,15 @@
   "tile-accessories": "/assets/images/site/02-shower-accessories.webp",
   "tile-ceramics": "/assets/images/site/03-ceramic-sanitary-ware.webp",
   "one": "/assets/images/site/05-shower-rooms.webp",
-  "news-feature": "/assets/images/site/01-showroom-overview.webp"
+  "news-feature": "/assets/images/site/01-showroom-overview.webp",
+  "cases-hero": "/assets/images/site/global-showroom-panorama.webp",
+  "cases-reference-fiji": "/assets/images/site/case-fiji-resort.webp",
+  "cases-reference-spain": "/assets/images/site/case-madrid-hotel.webp",
+  "cases-reference-saudi": "/assets/images/site/case-riyadh-apartments.webp",
+  "cases-reference-thailand": "/assets/images/site/case-bangkok-hotel.webp",
+  "cases-reference-italy": "/assets/images/site/case-milan-apartment.webp",
+  "cases-reference-germany": "/assets/images/site/case-germany-eco-tap.webp",
+  "cases-oem": "/assets/images/site/04-faucets-and-accessories.webp",
+  "cases-engineering": "/assets/images/factory/05-parts-inspection.webp",
+  "cases-manufacturing": "/assets/images/factory/03-cnc-machining.webp"
 }

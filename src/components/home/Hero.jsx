@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { InquiryLink } from '../common/Inquiry';
 import { STATS } from '../../data/site';
 
 export default function Hero({ image }) {
@@ -15,7 +16,7 @@ export default function Hero({ image }) {
           </p>
           <div className="fr-hero-btns">
             <Link className="fr-btn fr-btn-p" to="/products">Browse Products</Link>
-            <Link className="fr-btn fr-btn-glass" to="/contact">Contact Us</Link>
+            <InquiryLink className="fr-btn fr-btn-glass" to="/contact">Contact Us</InquiryLink>
           </div>
         </div>
       </section>

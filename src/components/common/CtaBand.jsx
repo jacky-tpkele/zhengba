@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { InquiryLink } from './Inquiry';
 
 function Arc() {
   return (
@@ -8,18 +9,24 @@ function Arc() {
   );
 }
 
-export default function CtaBand() {
+export default function CtaBand({ title, text, primary, secondary }) {
+  const primaryTo = (primary && primary.to) || '/contact';
+  const secondaryTo = (secondary && secondary.to) || '/products';
+  // Only contact-bound CTAs open the inquiry modal. Pages that pass a custom
+  // destination keep a plain link, and the URL still works as a fallback.
+  const Primary = primaryTo.startsWith('/contact') ? InquiryLink : Link;
+
   return (
     <section className="fr-cta" data-component="cta-band">
       <div className="fr-w fr-cta-in">
         <Arc />
         <div>
-          <h2>Tell us your market</h2>
-          <p>Share your market and requirements with ZHENGBA — we reply within 2 business days.</p>
+          <h2>{title || 'Tell us your market'}</h2>
+          <p>{text || 'Share your market and requirements with ZHENGBA — we reply within 2 business days.'}</p>
         </div>
         <div className="fr-cta-btns">
-          <Link className="fr-btn fr-btn-p" to="/contact">Contact Us</Link>
-          <Link className="fr-btn fr-btn-line" to="/products">Browse Products</Link>
+          <Primary className="fr-btn fr-btn-p" to={primaryTo}>{(primary && primary.label) || 'Contact Us'}</Primary>
+          <Link className="fr-btn fr-btn-line" to={secondaryTo}>{(secondary && secondary.label) || 'Browse Products'}</Link>
         </div>
       </div>
     </section>

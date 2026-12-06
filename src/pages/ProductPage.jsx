@@ -7,6 +7,7 @@ import Breadcrumb from '../components/common/Breadcrumb';
 import ProductCard from '../components/common/ProductCard';
 import SectionHead from '../components/common/SectionHead';
 import CtaBand from '../components/common/CtaBand';
+import { InquiryLink } from '../components/common/Inquiry';
 
 function Share({ label }) {
   const [open, setOpen] = useState(false);
@@ -115,9 +116,9 @@ export default function ProductPage() {
                 </div>
               ) : null}
               <div className="fr-dt-btns">
-                <Link className="fr-btn fr-btn-p" to={'/contact?product=' + encodeURIComponent(p.n + ' ' + p.m)}>
+                <InquiryLink className="fr-btn fr-btn-p" to={'/contact?product=' + encodeURIComponent(p.n + ' ' + p.m)}>
                   Request a Quote <ArrowRight aria-hidden="true" />
-                </Link>
+                </InquiryLink>
                 <Link className="fr-btn fr-btn-line" to={cat ? '/products/category/' + cat.slug : '/products'}>More in this Category</Link>
                 <Share label={p.n + ' ' + p.m} />
               </div>

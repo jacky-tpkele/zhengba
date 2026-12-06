@@ -6,7 +6,14 @@ export default function AboutTeaser({ image }) {
     <section className="fr-sec" data-component="about-teaser">
       <div className="fr-w fr-about">
         <div className="fr-about-pic">
-          <img src={image || '/assets/images/placeholder.svg'} alt="ZHENGBA manufacturing" loading="lazy" />
+          <img
+            src={image || '/assets/images/placeholder.svg'}
+            alt="ZHENGBA basin faucets in brushed champagne bronze and matte black, staged with finish swatches, a technical drawing and a caliper"
+            width="1402"
+            height="1121"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="fr-about-txt">
           <SectionHead kicker="About ZHENGBA" title="One of China&apos;s leaders in space aluminium sanitary ware" />

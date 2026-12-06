@@ -7,18 +7,20 @@
  * - Scroll reveal with light stagger
  * - Number count-up for the stat bands
  * - Header scroll-progress hairline
- * - Subtle hero parallax + pointer-follow warmth
+ * - Hero parallax + site-wide pointer-follow glow (dark / light pools)
  * - Magnetic buttons on fine-pointer devices
  */
 
 const REVEAL_SELECTOR = [
   '.fr-shead',
-  '.fr-pcard', '.fr-ccard', '.fr-tile', '.fr-cert', '.fr-step',
+  // Product grids deliberately excluded: filtering / paging must show results
+  // immediately, not re-run a stagger fade on every click.
+  '.fr-ccard', '.fr-tile', '.fr-cert', '.fr-step',
   '.fr-info', '.fr-case', '.fr-chap', '.fr-test', '.fr-terms-item', '.fr-nrow',
   '.fr-about-pic', '.fr-about-txt', '.fr-one-pic', '.fr-one-txt',
   '.fr-photo', '.fr-show-pic', '.fr-press', '.fr-news-l',
   '.fr-loop-row', '.fr-q-in > *', '.fr-stats-in > div', '.fr-cta-in > div',
-  '.fr-lead-in', '.fr-coll-meta', '.fr-pgrid', '.fr-dt-top > *',
+  '.fr-lead-in', '.fr-coll-meta', '.fr-dt-top > *',
   '.fr-dt-more > *', '.fr-seg > *', '.fr-gallery > *', '.fr-gallery-2 > *',
 ].join(',');
 
@@ -29,8 +31,13 @@ const prefersReduced = () =>
 
 export default function mountInteractions() {
   const reduced = prefersReduced();
+  const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   const cleanups = [];
   let observer = null;
+
+  // This layer re-mounts on every route change — let the sticky filter bar
+  // re-centre its active chip once the new category has rendered.
+  document.querySelectorAll('.fr-pd-sub').forEach((bar) => { delete bar.dataset.pillCentered; });
 
   /* ---------------- Intersection observer ---------------- */
   if (!reduced && 'IntersectionObserver' in window) {
@@ -76,7 +83,20 @@ export default function mountInteractions() {
   }
   cleanups.push(() => { if (fallbackTimer) window.clearInterval(fallbackTimer); });
 
+  // On narrow screens the sub-category rail scrolls horizontally; keep the
+  // selected chip in view so users never lose their place after a switch.
+  function centerActivePill() {
+    const bar = document.querySelector('.fr-pd-sub');
+    if (!bar || bar.dataset.pillCentered) return;
+    const active = bar.querySelector('a.on');
+    if (!active) return;
+    bar.dataset.pillCentered = '1';
+    if (bar.scrollWidth <= bar.clientWidth + 4) return;
+    bar.scrollLeft = Math.max(0, active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2);
+  }
+
   function scan(root) {
+    centerActivePill();
     if (reduced || !observer) return;
     root.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
       if (el.dataset.revealReady) return;
@@ -134,6 +154,20 @@ export default function mountInteractions() {
       const max = doc.scrollHeight - doc.clientHeight;
       doc.style.setProperty('--scroll-progress', max > 0 ? (doc.scrollTop / max).toFixed(4) : '0');
 
+      // Reflect the pinned state of the sticky sub-category bar, so it only
+      // gains its stronger backdrop / shadow while floating over products.
+      const stickyBars = document.querySelectorAll('.fr-pd-sub');
+      if (stickyBars.length) {
+        const headerH = parseFloat(getComputedStyle(doc).getPropertyValue('--header-h')) || 72;
+        stickyBars.forEach((bar) => {
+          const top = bar.getBoundingClientRect().top;
+          // Pinned means exactly aligned to the header. Once released at the
+          // end of its container it scrolls away (top < headerH), so drop the
+          // floating treatment instead of leaving a stale class behind.
+          bar.classList.toggle('is-stuck', Math.abs(top - headerH) <= 3);
+        });
+      }
+
       const heroImg = document.querySelector('.fr-hero-img');
       if (heroImg && !reduced && doc.scrollTop < 1100) {
         const y = doc.scrollTop * 0.22;
@@ -150,26 +184,103 @@ export default function mountInteractions() {
     window.removeEventListener('resize', onScroll);
   });
 
-  /* ---------------- Pointer-follow warmth on hero ---------------- */
-  let heroFrame = 0;
-  function onPointerMove(event) {
-    const hero = event.target.closest ? event.target.closest('.fr-hero') : null;
-    if (!hero || reduced) return;
-    if (heroFrame) return;
-    heroFrame = requestAnimationFrame(() => {
-      heroFrame = 0;
-      const rect = hero.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      hero.style.setProperty('--mx', `${x.toFixed(1)}%`);
-      hero.style.setProperty('--my', `${y.toFixed(1)}%`);
+  /* ---------------- Site-wide pointer-follow glow ----------------
+     One shared coordinate drives two fixed light pools. `dark` reproduces
+     the original homepage champagne highlight on dark sections; `light`
+     switches to a warm amber / bronze alpha pool, because a blend-mode glow
+     is virtually invisible on ivory. Both sit in the root stacking context,
+     hence they live directly under <body>.
+     Touch devices and reduced-motion users get neither layer nor listener. */
+  const glowEnabled = !reduced && finePointer && typeof document.elementsFromPoint === 'function';
+
+  // Reduced-motion or touch sessions must not keep a stale, frozen pool alive.
+  if (!glowEnabled) {
+    document.querySelectorAll('.fr-glow-dark, .fr-glow-light').forEach((el) => el.remove());
+    delete document.documentElement.dataset.glowOn;
+    delete document.documentElement.dataset.glowTone;
+  }
+
+  if (glowEnabled) {
+    const root = document.documentElement;
+    let dark = document.querySelector('.fr-glow-dark');
+    let light = document.querySelector('.fr-glow-light');
+    // Reuse the layers across route changes — the motion layer re-mounts on
+    // every navigation, but the glow should never blink out mid-session.
+    if (!dark || !light) {
+      dark = document.createElement('div');
+      dark.className = 'fr-glow-dark';
+      dark.setAttribute('aria-hidden', 'true');
+      light = document.createElement('div');
+      light.className = 'fr-glow-light';
+      light.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(dark);
+      document.body.appendChild(light);
+    }
+
+    const DARK_ZONES = [
+      '.fr-hero', '.fr-phero.has-img', '.fr-q', '.fr-press',
+      '.fr-cta-in', '.fr-footer', '.fr-xcat',
+    ].join(',');
+    // Fixed chrome sits above the glow layer; skip it when sampling the tone
+    // so a transparent header does not misread the hero underneath as light.
+    const SKIP_ZONES = '.fr-header, .fr-drawer, .fr-drawer-scrim, .fr-glow-dark, .fr-glow-light';
+
+    let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+    let glowFrame = 0, placed = false;
+
+    function stepGlow() {
+      glowFrame = 0;
+      // A short ease gives the pool a "following" feel instead of snapping.
+      currentX += (targetX - currentX) * 0.22;
+      currentY += (targetY - currentY) * 0.22;
+      root.style.setProperty('--gx', `${currentX.toFixed(1)}px`);
+      root.style.setProperty('--gy', `${currentY.toFixed(1)}px`);
+      if (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
+        glowFrame = requestAnimationFrame(stepGlow);
+      }
+    }
+
+    function toneAt(x, y) {
+      const stack = document.elementsFromPoint(x, y) || [];
+      for (let i = 0; i < stack.length; i += 1) {
+        const el = stack[i];
+        if (!el || !el.closest) continue;
+        if (el.closest(SKIP_ZONES)) continue;
+        return el.closest(DARK_ZONES) ? 'dark' : 'light';
+      }
+      return 'light';
+    }
+
+    function onGlowMove(event) {
+      if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!placed) { currentX = targetX; currentY = targetY; placed = true; }
+      root.dataset.glowOn = '1';
+      const tone = toneAt(targetX, targetY);
+      if (root.dataset.glowTone !== tone) root.dataset.glowTone = tone;
+      if (!glowFrame) glowFrame = requestAnimationFrame(stepGlow);
+    }
+
+    function hideGlow() { delete root.dataset.glowOn; }
+    function onPointerOut(event) { if (!event.relatedTarget) hideGlow(); }
+    function onVisibility() { if (document.hidden) hideGlow(); }
+
+    document.addEventListener('pointermove', onGlowMove, { passive: true });
+    document.addEventListener('mouseout', onPointerOut, { passive: true });
+    window.addEventListener('blur', hideGlow);
+    document.addEventListener('visibilitychange', onVisibility);
+    cleanups.push(() => {
+      document.removeEventListener('pointermove', onGlowMove);
+      document.removeEventListener('mouseout', onPointerOut);
+      window.removeEventListener('blur', hideGlow);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (glowFrame) cancelAnimationFrame(glowFrame);
+      hideGlow();
     });
   }
-  document.addEventListener('pointermove', onPointerMove, { passive: true });
-  cleanups.push(() => document.removeEventListener('pointermove', onPointerMove));
 
   /* ---------------- Magnetic buttons (fine pointers only) ---------------- */
-  const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   let currentButton = null;
 
   function clearMagnetic() {
