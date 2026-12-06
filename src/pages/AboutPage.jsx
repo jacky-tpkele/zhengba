@@ -51,8 +51,8 @@ export default function AboutPage() {
               well received in Russia, Southeast Asia, Africa, the Middle East and South America.
             </p>
           </div>
-          <div className="fr-photo">
-            <img src="/assets/images/site/about-v3.webp" alt="ZHENGBA headquarters" loading="lazy" />
+          <div className="fr-photo fr-photo-tinted">
+            <img src="/assets/images/site/office-reception.webp" alt="ZHENGBA headquarters reception — Wenzhou, Zhejiang" loading="lazy" />
           </div>
         </div>
       </section>
@@ -91,8 +91,8 @@ export default function AboutPage() {
       </section>
       <section className="fr-sec" data-component="about-people">
         <div className="fr-w fr-split">
-          <div className="fr-photo">
-            <img src="/assets/images/site/team-v3.webp" alt="ZHENGBA team" loading="lazy" />
+          <div className="fr-photo fr-photo-tinted">
+            <img src="/assets/images/site/team-2025.webp" alt="ZHENGBA team at the 2025 annual gathering" loading="lazy" />
           </div>
           <div>
             <SectionHead kicker="People" title="Zhengba College" />

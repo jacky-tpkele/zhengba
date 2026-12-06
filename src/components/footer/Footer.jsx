@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="fr-w">
         <div className="fr-fcols">
           <div className="fr-fbrand">
-            <span className="fr-logo"><span className="fr-logo-mark">ZB</span><span className="fr-logo-wrap"><span>ZHENGBA</span><small className="fr-logo-sub">Sanitary Ware</small></span></span>
+            <span className="fr-logo"><span className="fr-logo-img" role="img" aria-label="ZHENGBA" /></span>
             <p>
               ZHENGBA (Wenzhou Zhengba Sanitary Ware Co., Ltd.) is a comprehensive sanitary ware enterprise founded in 2012 —
               R&amp;D, original design, production and sales of high-end space aluminium sanitary ware,

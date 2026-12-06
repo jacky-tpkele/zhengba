@@ -14,7 +14,7 @@ export default function NewsPage() {
         kicker="Newsroom"
         title="News from the floor and the field."
         lead="New models, certifications, exhibitions and market openings — published here as they happen."
-        img="/assets/images/ph/nw-hero.svg"
+        img="/assets/images/site/01-showroom-overview.webp"
         crumb="News"
       />
       <section className="fr-sec" data-component="news-feature">
@@ -22,7 +22,7 @@ export default function NewsPage() {
           <SectionHead kicker="Featured" title="Next announcement" />
           <div className="fr-split" style={{ alignItems: 'stretch' }}>
             <div className="fr-photo">
-              <img src="/assets/images/site/news-feature-v3.webp" alt="ZHENGBA featured story" loading="lazy" />
+              <img src="/assets/images/site/06-shower-systems.webp" alt="ZHENGBA shower systems gallery" loading="lazy" />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <span className="fr-shead-en">Story in preparation</span>

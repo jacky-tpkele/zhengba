@@ -3,14 +3,21 @@ import SectionHead from '../components/common/SectionHead';
 import CtaBand from '../components/common/CtaBand';
 import { Link } from 'react-router-dom';
 
+const IMG = '/assets/images/site/';
+
 const FN = [
   ['Product presentation', 'The full catalogue in physical form — faucets, valves, showers, accessories and cabinets, staged by category and price tier.'],
   ['Brand management', 'One source of truth for visual identity, display standards, packaging and promotional material for every operator.'],
   ['Distributor support', 'Onboarding, range selection for your market, store layout planning and opening programs, run with you before the first container.'],
-  'Certification services', 'Patent files, standards documentation and market-access support prepared alongside your order.',
+  ['Certification services', 'Patent files, standards documentation and market-access support prepared alongside your order.'],
 ];
 
-const ZONES = ['sh-1', 'sh-2', 'sh-3', 'sh-4'];
+const ZONES = [
+  ['01-showroom-overview.webp', 'Central aisle — the full range staged by category'],
+  ['04-faucets-and-accessories.webp', 'Faucet and hardware wall in chrome and warm gold finishes'],
+  ['02-shower-accessories.webp', 'Shower accessories and hand-shower display wall'],
+  ['03-ceramic-sanitary-ware.webp', 'Ceramic sanitary ware gallery with illuminated mirrors'],
+];
 
 import { useSeo } from '../lib/seo';
 export default function ShowroomPage() {
@@ -21,16 +28,16 @@ export default function ShowroomPage() {
         kicker="Global Showroom"
         title="The catalogue you can turn on."
         lead="Our showroom in Wenzhou stages the complete range with working water and light — the fastest way to build a container plan, or a store plan."
-        img="/assets/images/ph/sh-hero.svg"
+        img={IMG + '06-shower-systems.webp'}
         crumb="Global Showroom"
       />
       <section className="fr-sec" data-component="showroom-gallery">
         <div className="fr-w">
-          <SectionHead kicker="Visit" title="Inside the showroom" lead="Photography of the showroom is being refreshed — the slots below mark the angles we publish." />
+          <SectionHead kicker="Visit" title="Inside the showroom" lead="The full range staged zone by zone — from shower systems and faucet walls to ceramics and a fully fitted bathroom mock-up." />
           <div className="fr-gallery">
-            {ZONES.map((z, i) => (
+            {ZONES.map(([z, alt]) => (
               <div className="fr-photo" key={z}>
-                <img src={`/assets/images/ph/${z}.svg`} alt={`Showroom zone ${i + 1} — image slot`} loading="lazy" />
+                <img src={IMG + z} alt={alt} loading="lazy" />
               </div>
             ))}
           </div>
@@ -53,7 +60,7 @@ export default function ShowroomPage() {
         <div className="fr-w">
           <div className="fr-gallery-2">
             <div className="fr-photo">
-              <img src="/assets/images/ph/sh-2.svg" alt="Store mock-up — image slot" loading="lazy" />
+              <img src={IMG + '05-shower-rooms.webp'} alt="Fully fitted bathroom mock-up with shower enclosure and twin basins" loading="lazy" />
             </div>
             <div>
               <SectionHead kicker="For operators" title="Walk out with a plan, not a folder" />

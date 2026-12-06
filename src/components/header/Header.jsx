@@ -4,7 +4,7 @@ import { ChevronDown, X, ArrowRight, Droplets, ShowerHead, LayoutGrid } from 'lu
 import { NAV, TOPS } from '../../data/site';
 import { useCatalog } from '../../lib/catalog';
 
-const SOLID_PREFIXES = ['/about', '/quality', '/showroom', '/cases', '/news', '/contact'];
+const SOLID_PREFIXES = ['/about', '/quality', '/showroom', '/cases', '/news', '/contact', '/products', '/collections'];
 
 function isPlainPath(pathname) {
   if (/^\/products\/[^/]+$/.test(pathname)) return true; // product detail: light page top, solid header
@@ -68,8 +68,7 @@ export default function Header() {
     <header className={cls} data-component="site-header" onMouseLeave={() => setCatalogOpen(false)}>
       <div className="fr-w fr-hbar">
         <Link className="fr-logo" to="/" aria-label="ZHENGBA home">
-          <span className="fr-logo-mark">ZB</span>
-          <span className="fr-logo-wrap"><span>ZHENGBA</span><small className="fr-logo-sub">Sanitary Ware</small></span>
+          <span className="fr-logo-img" role="img" aria-label="ZHENGBA" />
         </Link>
         <nav className="fr-nav" aria-label="Main">
           <ul>
@@ -188,7 +187,7 @@ export default function Header() {
           <div className="fr-drawer-scrim" onClick={() => setDrawer(false)} aria-hidden="true" />
           <div className="fr-drawer" role="dialog" aria-label="Site menu">
             <div className="fr-drawer-head">
-              <span className="fr-logo"><span className="fr-logo-mark">ZB</span><span className="fr-logo-wrap"><span>ZHENGBA</span><small className="fr-logo-sub">Sanitary Ware</small></span></span>
+              <span className="fr-logo"><span className="fr-logo-img" role="img" aria-label="ZHENGBA" /></span>
               <button type="button" className="fr-drawer-close" aria-label="Close menu" onClick={() => setDrawer(false)}><X /></button>
             </div>
             {NAV.map(item => (

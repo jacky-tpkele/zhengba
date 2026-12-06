@@ -1,1 +1,20 @@
-{"hero-home": "/assets/images/site/hero-home-v3.webp", "about": "/assets/images/site/about-v3.webp", "showroom": "/assets/images/site/showroom-v3.webp", "hero-products": "/assets/images/site/hero-products-CqoACmrtjAiAbQ8xAATYzU9VzQU306.jpg", "banner-faucets": "/assets/images/site/banner-faucets-CqoACmrtjAmANRkxAANRHxvslzk872.jpg", "banner-piping": "/assets/images/site/banner-piping-CqoACmrtjAqASSQXAABs0CZJp5s061.jpg", "banner-showers": "/assets/images/site/banner-showers-CqoACmrtjAqAW01sAAIt6kOuC1E675.jpg", "banner-shower-rooms": "/assets/images/site/banner-shower-rooms-CqoACmrtjAmAE6FLAAJxVySMU7k222.jpg", "banner-accessories": "/assets/images/site/banner-accessories-CqoACmrtjAmAUwG8AAM9YBA4YrE003.jpg", "banner-ceramics": "/assets/images/site/banner-ceramics-CqoACmrtjAmAZHFNAAJOBmdFCWE386.jpg", "tile-faucets": "/assets/images/site/banner-faucets-CqoACmrtjAmANRkxAANRHxvslzk872.jpg", "tile-piping": "/assets/images/site/banner-piping-CqoACmrtjAqASSQXAABs0CZJp5s061.jpg", "tile-showers": "/assets/images/site/banner-showers-CqoACmrtjAqAW01sAAIt6kOuC1E675.jpg", "tile-shower-rooms": "/assets/images/site/banner-shower-rooms-CqoACmrtjAmAE6FLAAJxVySMU7k222.jpg", "tile-accessories": "/assets/images/site/banner-accessories-CqoACmrtjAmAUwG8AAM9YBA4YrE003.jpg", "tile-ceramics": "/assets/images/site/banner-ceramics-CqoACmrtjAmAZHFNAAJOBmdFCWE386.jpg", "one": "/assets/images/site/one-v3.webp", "news-feature": "/assets/images/site/news-feature-v3.webp"}
+{
+  "hero-home": "/assets/images/site/hero-home-v3.webp",
+  "about": "/assets/images/site/01-showroom-overview.webp",
+  "showroom": "/assets/images/site/global-showroom-panorama.webp",
+  "hero-products": "/assets/images/site/01-showroom-overview.webp",
+  "banner-faucets": "/assets/images/site/04-faucets-and-accessories.webp",
+  "banner-piping": "/assets/images/site/04-faucets-and-accessories.webp",
+  "banner-showers": "/assets/images/site/06-shower-systems.webp",
+  "banner-shower-rooms": "/assets/images/site/05-shower-rooms.webp",
+  "banner-accessories": "/assets/images/site/02-shower-accessories.webp",
+  "banner-ceramics": "/assets/images/site/03-ceramic-sanitary-ware.webp",
+  "tile-faucets": "/assets/images/site/04-faucets-and-accessories.webp",
+  "tile-piping": "/assets/images/site/04-faucets-and-accessories.webp",
+  "tile-showers": "/assets/images/site/06-shower-systems.webp",
+  "tile-shower-rooms": "/assets/images/site/05-shower-rooms.webp",
+  "tile-accessories": "/assets/images/site/02-shower-accessories.webp",
+  "tile-ceramics": "/assets/images/site/03-ceramic-sanitary-ware.webp",
+  "one": "/assets/images/site/05-shower-rooms.webp",
+  "news-feature": "/assets/images/site/01-showroom-overview.webp"
+}

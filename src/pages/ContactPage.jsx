@@ -41,7 +41,7 @@ export default function ContactPage() {
         kicker="Contact"
         title="Let's start with your market."
         lead="Tell us where you sell and what you need. Distributors, project buyers and brand operators — we reply within 2 business days."
-        img="/assets/images/ph/ct-hero.svg"
+        img="/assets/images/site/01-showroom-overview.webp"
         crumb="Contact"
       />
       <section className="fr-sec" data-component="contact-body">
@@ -95,7 +95,7 @@ export default function ContactPage() {
               <small>No. 515 Binhai 15th Road, Longwan District, Wenzhou City, Zhejiang Province, China</small>
             </div>
             <div className="fr-photo">
-              <img src="/assets/images/ph/ct-map.svg" alt="Location map — image slot" loading="lazy" />
+              <img src="/assets/images/site/factory-a-v3.webp" alt="ZHENGBA headquarters — Wenzhou, Zhejiang, China" loading="lazy" />
             </div>
           </div>
         </div>

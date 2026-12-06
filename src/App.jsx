@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import mountInteractions from './lib/interactions';
 import Header from './components/header/Header';
 import Footer from './components/footer/Footer';
 import HomePage from './pages/HomePage';
@@ -21,11 +22,21 @@ function ScrollToTop() {
   return null;
 }
 
+function Motion() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const cleanup = mountInteractions();
+    return () => { if (cleanup) cleanup(); };
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <Router>
       <div className="min-h-screen flex flex-col">
         <ScrollToTop />
+        <Motion />
         <a className="fr-skip" href="#main">Skip to content</a>
         <Header />
         <main id="main" className="flex-grow" style={{ minHeight: '60vh' }}>
