@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.zhengba.com.cn/sitemap.xml
+Sitemap: https://www.zheng-ba.com/sitemap.xml
