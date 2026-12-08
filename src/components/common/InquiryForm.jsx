@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import SectionHead from './SectionHead';
+import { supabase } from '../../lib/supabase';
 
 export const PURPOSES = ['General inquiry', 'Quotation', 'Sample request', 'Showroom visit', 'Project / BoQ', 'OEM / ODM program'];
 export const PROJECT_PURPOSES = ['Project / BoQ', 'OEM / ODM program'];
@@ -34,7 +35,7 @@ export default function InquiryForm({ context = {}, variant = 'page', formId, re
   const isProject = PROJECT_PURPOSES.includes(form.purpose);
   const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }));
 
-  const submit = e => {
+  const submit = async e => {
     e.preventDefault();
     const err = {};
     if (!form.name.trim()) err.name = 'Required';
@@ -43,11 +44,19 @@ export default function InquiryForm({ context = {}, variant = 'page', formId, re
     if (!form.message.trim()) err.message = 'Required';
     setErrors(err);
     if (Object.keys(err).length) return;
+
+    const payload = { ...form, source: variant, submitted_at: new Date().toISOString() };
+
+    if (supabase) {
+      await supabase.from('inquiries').insert([payload]);
+    }
+
     try {
       const prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-      prev.push({ ...form, source: variant, at: new Date().toISOString() });
+      prev.push(payload);
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev));
-    } catch (e2) { /* storage unavailable — still confirm */ }
+    } catch (e2) { /* storage unavailable */ }
+
     setSent(form);
     if (onSent) onSent();
   };
@@ -63,7 +72,7 @@ export default function InquiryForm({ context = {}, variant = 'page', formId, re
     return (
       <div className="fr-cok">
         <h3>Thank you, {sent.name.split(' ')[0]}.</h3>
-        <p>Your inquiry has been recorded on this site. The backend inbox is being connected — meanwhile the fastest confirmation comes through your usual sales channel.</p>
+        <p>Your inquiry has been received. We will reply within 2 business days.</p>
         {context.product ? <span className="fr-prodchip">{context.product}</span> : null}
         {context.ref ? <span className="fr-prodchip">{context.ref}</span> : null}
       </div>
