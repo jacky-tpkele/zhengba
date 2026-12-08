@@ -18,10 +18,11 @@ export const NAV = [
     { to: '/about', label: 'Company Profile' },
     { to: '/quality', label: 'Quality & R&D' },
     { to: '/showroom', label: 'Global Showroom' },
+    { to: '/about#exhibitions', label: 'Exhibitions' },
   ] },
   { to: '/products', label: 'Products', mega: true },
   { to: '/cases', label: 'Projects' },
-  { to: '/news', label: 'News' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
 ];
 

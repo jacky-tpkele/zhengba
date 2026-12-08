@@ -80,7 +80,7 @@ export default function ShowroomPage() {
             <div className="fr-info">
               <h4>Location</h4>
               <p>Wenzhou, Zhejiang, China</p>
-              <small>Detailed address will be published — use the contact page to arrange directions.</small>
+              <small>No. 515 Binhai 15th Road, Xinghai Street, Longwan District, Wenzhou, Zhejiang, China</small>
             </div>
             <div className="fr-info">
               <h4>Opening hours</h4>

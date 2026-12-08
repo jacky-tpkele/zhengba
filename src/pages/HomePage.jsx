@@ -5,7 +5,7 @@ import ProductTiles from '../components/home/ProductTiles';
 import OneContainer from '../components/home/OneContainer';
 import QualityBand from '../components/home/QualityBand';
 import ShowroomBand from '../components/home/ShowroomBand';
-import NewsBand from '../components/home/NewsBand';
+import BlogBand from '../components/home/BlogBand';
 import CtaBand from '../components/common/CtaBand';
 
 import { useSeo } from '../lib/seo';
@@ -24,7 +24,7 @@ export default function HomePage() {
       <OneContainer image={site.one} />
       <QualityBand />
       <ShowroomBand image={site.showroom} />
-      <NewsBand />
+      <BlogBand />
       <CtaBand />
     </div>
   );

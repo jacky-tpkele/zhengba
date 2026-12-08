@@ -59,6 +59,15 @@ function ReferenceCard({ r }) {
 export default function CasesPage() {
   const [filter, setFilter] = useState('all');
   const [active, setActive] = useState(SECTIONS[0].id);
+  const [oemPreview, setOemPreview] = useState(null);
+
+  /* Each capability chip opens its image in the left column on hover / focus. */
+  const OEM_PREVIEWS = {
+    'Laser branding': { src: SITE_IMG + 'oem-laser-branding.webp', alt: 'Laser marking a gunmetal basin mixer clamped on a stainless jig' },
+    'Custom packaging': { src: SITE_IMG + 'oem-custom-packaging.webp', alt: 'Gunmetal basin mixer nested in a fitted retail gift box with hoses' },
+    'Multilingual manuals': { src: SITE_IMG + 'oem-multilingual-manuals.webp', alt: 'English, German and French shower installation manuals with fittings' },
+    'Spare parts & shipment planning': { src: SITE_IMG + 'oem-spare-parts-shipment.webp', alt: 'Spare parts sorted in trays beside export cartons and a packing checklist' },
+  };
 
   useSeo({ title: SEO.title, desc: SEO.desc, path: '/cases', image: siteOrigin() + SEO.image });
 
@@ -217,13 +226,33 @@ export default function CasesPage() {
                   released, so what lands in your market matches what was agreed.
                 </p>
                 <ul className="fr-pr-chips">
-                  {OEM_CHIPS.map(c => <li key={c}>{c}</li>)}
+                  {OEM_CHIPS.map(c => (
+                    <li
+                      key={c}
+                      className={oemPreview === c ? 'is-active' : ''}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={oemPreview === c}
+                      onMouseEnter={() => setOemPreview(c)}
+                      onMouseLeave={() => setOemPreview(null)}
+                      onFocus={() => setOemPreview(c)}
+                      onBlur={() => setOemPreview(null)}
+                      onClick={() => setOemPreview(c)}
+                    >{c}</li>
+                  ))}
                 </ul>
-                <InquiryLink className="fr-link" to={oemInquiry('OEM / ODM program enquiry')}>Request an OEM / ODM quote →</InquiryLink>
-                <p className="fr-pr-fine">
-                  Minimum quantities, labelling and e-commerce preparation are confirmed per program —
-                  we do not publish blanket commercial terms on this site.
-                </p>
+                <div className="fr-pr-oem-cta">
+                  <InquiryLink className="fr-link" to={oemInquiry('OEM / ODM program enquiry')}>Request an OEM / ODM quote →</InquiryLink>
+                  <p className="fr-pr-fine">
+                    Minimum quantities, labelling and e-commerce preparation are confirmed per program —
+                    we do not publish blanket commercial terms on this site.
+                  </p>
+                  {oemPreview ? (
+                    <figure className="fr-pr-oem-fly" key={oemPreview}>
+                      <img src={OEM_PREVIEWS[oemPreview].src} alt={OEM_PREVIEWS[oemPreview].alt} loading="lazy" decoding="async" />
+                    </figure>
+                  ) : null}
+                </div>
               </div>
               <div className="fr-pr-oem-list">
                 {OEM_EXAMPLES.map(x => (

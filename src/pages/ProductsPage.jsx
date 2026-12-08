@@ -14,8 +14,8 @@ export default function ProductsPage() {
   const topsWithContent = catalog ? catalog.cats.filter(c => c.top && c.count > 0) : [];
   return (
     <>
-      <section className="fr-phero has-img" data-component="page-banner">
-        <img className="fr-phero-img" src={site['hero-products'] || '/assets/images/placeholder.svg'} alt="" fetchpriority="high" />
+      <section className="fr-phero has-img fr-phero-warm" data-component="page-banner">
+        <img className="fr-phero-img" src={site['hero-products'] || '/assets/images/placeholder.svg'} alt="Warm beige product banner showing ZHENGBA gunmetal basin mixers, two shower systems and wall-mounted bathroom accessories" fetchpriority="high" />
         <div className="fr-w fr-phero-in">
           <h1>Products</h1>
           <p>The full ZHENGBA water-space system: three layers, from the hardware that controls water to the fixtures that finish the room.</p>

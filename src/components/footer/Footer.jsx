@@ -28,11 +28,12 @@ export default function Footer() {
             <Link to="/quality">Quality &amp; R&amp;D</Link>
             <Link to="/showroom">Global Showroom</Link>
             <Link to="/cases">Projects</Link>
-            <Link to="/news">News</Link>
+            <Link to="/blog">Blog</Link>
           </div>
           <div className="fr-fcol">
             <h4>Support</h4>
             <Link to="/contact">Contact Us</Link>
+            <a href="tel:+8613325989777">+86 133 2598 9777</a>
             <Link to="/products">Product Catalog</Link>
             <Link to="/contact">Request a Quote</Link>
           </div>

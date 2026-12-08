@@ -130,8 +130,8 @@ export default function QualityPage() {
               products hold up in bathrooms from Moscow to Lagos.
             </p>
           </div>
-          <div className="fr-photo">
-            <img src="/assets/images/site/one-v3.webp" alt="Space aluminium detail" loading="lazy" />
+          <div className="fr-photo fr-photo-cutout">
+            <img src="/assets/images/site/shower-panels-three-finishes.webp" alt="Three ZHENGBA shower panels in matte black, brushed gold and gunmetal finishes" loading="lazy" />
           </div>
         </div>
       </section>

@@ -5,7 +5,7 @@ import { NAV, TOPS } from '../../data/site';
 import { useCatalog } from '../../lib/catalog';
 import { InquiryLink } from '../common/Inquiry';
 
-const SOLID_PREFIXES = ['/about', '/quality', '/showroom', '/cases', '/news', '/contact', '/products', '/collections'];
+const SOLID_PREFIXES = ['/about', '/quality', '/showroom', '/cases', '/blog', '/news', '/contact', '/products', '/collections'];
 
 function isPlainPath(pathname) {
   if (/^\/products\/[^/]+$/.test(pathname)) return true; // product detail: light page top, solid header

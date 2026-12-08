@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import PageHero from '../components/common/PageHero';
 import TermsBand from '../components/common/TermsBand';
+import LocatorMap from '../components/common/LocatorMap';
 import InquiryForm, { PURPOSES } from '../components/common/InquiryForm';
 import { useSeo } from '../lib/seo';
 
@@ -26,11 +27,11 @@ export default function ContactPage() {
         kicker="Contact"
         title="Let's start with your market."
         lead="Tell us where you sell and what you need. Distributors, project buyers and brand operators — we reply within 2 business days."
-        img="/assets/images/site/01-showroom-overview.webp"
+        img="/assets/images/site/contact-hero-global-connections.webp"
         crumb="Contact"
       />
       <section className="fr-sec" data-component="contact-body">
-        <div className="fr-w fr-cwrap">
+        <div className="fr-w fr-cwrap fr-cwrap-eq">
           <div className="fr-form" data-component="inquiry-form">
             <InquiryForm
               key={product + '|' + ref + '|' + requestedPurpose}
@@ -38,25 +39,23 @@ export default function ContactPage() {
               variant="page"
             />
           </div>
-          <div>
-            <div className="fr-info" style={{ marginBottom: 16 }}>
-              <h4>WhatsApp / WeChat</h4>
-              <p>To be published</p>
+          <div className="fr-cside">
+            <div className="fr-info">
+              <h4>Phone</h4>
+              <p><a href="tel:+8613325989777" style={{ color: 'var(--color-primary-deep)' }}>+86 133 2598 9777</a></p>
               <small>Business hours: Mon – Sat, 9:00 – 18:00 (GMT+8)</small>
             </div>
-            <div className="fr-info" style={{ marginBottom: 16 }}>
-              <h4>Email</h4>
-              <p>To be published</p>
-              <small>Sales, samples and certification file requests all land in the same desk.</small>
+            <div className="fr-info">
+              <h4>Sales desk</h4>
+              <p>Use the inquiry form</p>
+              <small>Quotations, samples, showroom visits and project BoQs all land at the same desk. We reply within 2 business days.</small>
             </div>
-            <div className="fr-info" style={{ marginBottom: 16 }}>
+            <div className="fr-info">
               <h4>Headquarters</h4>
               <p>Wenzhou, Zhejiang, China</p>
-              <small>No. 515 Binhai 15th Road, Longwan District, Wenzhou City, Zhejiang Province, China</small>
+              <small>No. 515 Binhai 15th Road, Xinghai Street, Longwan District, Wenzhou, Zhejiang, China</small>
             </div>
-            <div className="fr-photo">
-              <img src="/assets/images/site/factory-a-v3.webp" alt="ZHENGBA headquarters — Wenzhou, Zhejiang, China" loading="lazy" />
-            </div>
+            <LocatorMap />
           </div>
         </div>
       </section>

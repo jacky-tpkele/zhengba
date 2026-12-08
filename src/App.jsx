@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType, Navigate } from 'react-router-dom';
 import mountInteractions from './lib/interactions';
 import Header from './components/header/Header';
 import Footer from './components/footer/Footer';
@@ -12,7 +12,8 @@ import AboutPage from './pages/AboutPage';
 import QualityPage from './pages/QualityPage';
 import ShowroomPage from './pages/ShowroomPage';
 import CasesPage from './pages/CasesPage';
-import NewsPage from './pages/NewsPage';
+import BlogPage from './pages/BlogPage';
+import BlogPostPage from './pages/BlogPostPage';
 import ContactPage from './pages/ContactPage';
 import CollectionPage from './pages/CollectionPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -110,7 +111,10 @@ function App() {
               <Route path="/quality" element={<QualityPage />} />
               <Route path="/showroom" element={<ShowroomPage />} />
               <Route path="/cases" element={<CasesPage />} />
-              <Route path="/news" element={<NewsPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/category/:slug" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
+              <Route path="/news" element={<Navigate to="/blog" replace />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/collections/:slug" element={<CollectionPage />} />
               <Route path="*" element={<NotFoundPage />} />

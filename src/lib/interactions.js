@@ -17,6 +17,7 @@ const REVEAL_SELECTOR = [
   // immediately, not re-run a stagger fade on every click.
   '.fr-ccard', '.fr-tile', '.fr-cert', '.fr-step',
   '.fr-info', '.fr-case', '.fr-chap', '.fr-test', '.fr-terms-item', '.fr-nrow',
+  '.fr-bl-card', '.fr-bl-topic', '.fr-ex-card',
   '.fr-about-pic', '.fr-about-txt', '.fr-one-pic', '.fr-one-txt',
   '.fr-photo', '.fr-show-pic', '.fr-press', '.fr-news-l',
   '.fr-loop-row', '.fr-q-in > *', '.fr-stats-in > div', '.fr-cta-in > div',

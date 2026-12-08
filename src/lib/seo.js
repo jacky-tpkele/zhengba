@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_FALLBACK = 'https://REPLACE-WITH-YOUR-DOMAIN';
+const SITE_FALLBACK = 'https://www.zhengba.com.cn';
 
 export function siteOrigin() {
   const h = typeof window !== 'undefined' ? window.location.hostname : '';

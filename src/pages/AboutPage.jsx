@@ -1,6 +1,7 @@
 import PageHero from '../components/common/PageHero';
 import SectionHead from '../components/common/SectionHead';
 import CtaBand from '../components/common/CtaBand';
+import ExhibitionsBand from '../components/common/ExhibitionsBand';
 import { STATS } from '../data/site';
 
 const CHAPS = [
@@ -104,6 +105,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <ExhibitionsBand />
       <CtaBand />
     </>
   );
