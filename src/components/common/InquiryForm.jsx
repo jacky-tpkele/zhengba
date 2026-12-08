@@ -48,7 +48,7 @@ export default function InquiryForm({ context = {}, variant = 'page', formId, re
     const payload = { ...form, source: variant, submitted_at: new Date().toISOString() };
 
     if (supabase) {
-      await supabase.from('inquiries').insert([payload]);
+      await supabase.from('inquiries').insert([{ data: payload }]);
     }
 
     try {
