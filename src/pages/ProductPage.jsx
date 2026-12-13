@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, Share2, Check } from 'lucide-react';
 import { useCatalog } from '../lib/catalog';
-import { useSeo, siteOrigin } from '../lib/seo';
+import { useSeo, useJsonLd, siteOrigin } from '../lib/seo';
 import Breadcrumb from '../components/common/Breadcrumb';
 import ProductCard from '../components/common/ProductCard';
 import SectionHead from '../components/common/SectionHead';
@@ -53,6 +53,64 @@ export default function ProductPage() {
     desc: p ? (p.descList && p.descList.length ? p.descList.slice(0, 2).join('. ') : (p.n + ' ' + p.m + ' by ZHENGBA' + (seoCat ? ', ' + seoCat.label : ''))) : undefined,
     path: '/products/' + (p ? p.s : params.slug),
   });
+
+  // Product + breadcrumb structured data. Memoised so the effect that injects
+  // the <script> tag does not tear it down and rebuild it on every render.
+  const ldProduct = useMemo(() => {
+    if (!p) return null;
+    const origin = siteOrigin();
+    const record = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.n + ' ' + p.m,
+      sku: p.m,
+      mpn: p.m,
+      url: origin + '/products/' + p.s,
+      brand: { '@type': 'Brand', name: 'ZHENGBA' },
+      manufacturer: {
+        '@type': 'Organization',
+        name: 'Wenzhou Zhengba Sanitary Ware Co., Ltd.',
+        url: origin + '/',
+      },
+    };
+    if (seoCat) record.category = seoCat.label;
+    if (p.img && p.img.length) record.image = p.img.map(i => origin + i);
+    // pts is the spec sheet, e.g. ["Material", "Solid Brass Body"].
+    if (p.pts && p.pts.length) {
+      record.additionalProperty = p.pts.map(([name, value]) => ({
+        '@type': 'PropertyValue', name, value,
+      }));
+    }
+    return record;
+  }, [p, seoCat]);
+  useJsonLd('product', ldProduct);
+
+  const ldBreadcrumb = useMemo(() => {
+    const origin = siteOrigin();
+    const items = [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: origin + '/products' },
+    ];
+    if (seoCat) {
+      items.push({
+        '@type': 'ListItem',
+        position: 3,
+        name: seoCat.label,
+        item: origin + '/products/category/' + seoCat.slug,
+      });
+    }
+    if (p) {
+      items.push({
+        '@type': 'ListItem',
+        position: items.length + 1,
+        name: p.n + ' ' + p.m,
+        item: origin + '/products/' + p.s,
+      });
+    }
+    return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
+  }, [p, seoCat]);
+  useJsonLd('product-breadcrumb', ldBreadcrumb);
+
   if (error) return <div className="fr-w fr-ph"><p>Failed to load catalog: {error}</p></div>;
   if (loading) return <div className="fr-w fr-ph" style={{ paddingTop: 160 }}><p>Loading product…</p></div>;
   if (alias) return <Navigate to={'/products/' + alias} replace />;

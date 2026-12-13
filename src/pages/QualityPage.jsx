@@ -69,7 +69,7 @@ const TESTS = [
 export default function QualityPage() {
   useSeo({
     title: 'Quality & R&D — The Closed Loop | ZHENGBA',
-    desc: 'Ten checkpoints from certified raw aluminium to the container seal: our own Guizhou material floor, CNC machining, polishing, in-line inspection, in-house lab and unit-by-unit water testing.',
+    desc: 'Ten checkpoints from certified raw aluminium to the container seal: Guizhou material floor, CNC machining, in-line inspection and unit-by-unit water testing.',
   });
   return (
     <>

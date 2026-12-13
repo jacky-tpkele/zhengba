@@ -1,10 +1,11 @@
+import { useMemo } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Breadcrumb from '../components/common/Breadcrumb';
 import BlogImage from '../components/common/BlogImage';
 import BlogCard from '../components/common/BlogCard';
 import CtaBand from '../components/common/CtaBand';
 import { InquiryLink } from '../components/common/Inquiry';
-import { useSeo, siteOrigin } from '../lib/seo';
+import { useSeo, useJsonLd, siteOrigin } from '../lib/seo';
 import {
   POSTS, categoryBySlug, postBySlug, relatedPosts,
 } from '../data/blog';
@@ -47,6 +48,33 @@ export default function BlogPostPage() {
     path: '/blog/' + slug,
     image: post && post.image ? siteOrigin() + post.image : undefined,
   });
+
+  // BlogPosting structured data, so the article can surface with a date,
+  // author and publisher instead of as an anonymous page.
+  const ldArticle = useMemo(() => {
+    if (!post) return null;
+    const origin = siteOrigin();
+    const record = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.date,
+      dateModified: post.date,
+      author: { '@type': 'Organization', name: post.author || 'ZHENGBA' },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Wenzhou Zhengba Sanitary Ware Co., Ltd.',
+        logo: { '@type': 'ImageObject', url: origin + '/favicon.svg' },
+      },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': origin + '/blog/' + post.slug },
+      url: origin + '/blog/' + post.slug,
+    };
+    if (post.image) record.image = [origin + post.image];
+    if (post.tags && post.tags.length) record.keywords = post.tags.join(', ');
+    return record;
+  }, [post]);
+  useJsonLd('blog-post', ldArticle);
 
   if (!post) return <Navigate to="/blog" replace />;
 

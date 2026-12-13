@@ -8,7 +8,7 @@ export default function Hero({ image }) {
   return (
     <>
       <section className="fr-hero" data-component="hero-section">
-        <img className="fr-hero-img" src={image || HERO_FALLBACK} alt="" fetchpriority="high" />
+        <img className="fr-hero-img" src={image || HERO_FALLBACK} alt="ZHENGBA space aluminium sanitary ware — basin mixers and shower systems staged in a luxury bathroom" fetchpriority="high" />
         <div className="fr-w fr-hero-in">
           <span className="fr-hero-tag">Z H E N G B A · Sanitary Ware</span>
           <h1>Minimal lines. Luxurious space.</h1>
