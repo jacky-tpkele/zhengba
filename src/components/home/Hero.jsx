@@ -2,11 +2,13 @@ import { Link } from 'react-router-dom';
 import { InquiryLink } from '../common/Inquiry';
 import { STATS } from '../../data/site';
 
+const HERO_FALLBACK = '/assets/images/site/hero-home-v3.webp';
+
 export default function Hero({ image }) {
   return (
     <>
       <section className="fr-hero" data-component="hero-section">
-        <img className="fr-hero-img" src={image || '/assets/images/placeholder.svg'} alt="" fetchpriority="high" />
+        <img className="fr-hero-img" src={image || HERO_FALLBACK} alt="" fetchpriority="high" />
         <div className="fr-w fr-hero-in">
           <span className="fr-hero-tag">Z H E N G B A · Sanitary Ware</span>
           <h1>Minimal lines. Luxurious space.</h1>
