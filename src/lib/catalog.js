@@ -8,6 +8,17 @@ async function fetchJson(url) {
   return res.json();
 }
 
+// Detail fields (spec sheet, copy, packing) are split out of the list into
+// per-product files so list pages do not pay for them. Loaded on demand by
+// the product page; cached so a back/forward visit is instant.
+const detailCache = new Map();
+export async function loadProductDetail(slug) {
+  if (detailCache.has(slug)) return detailCache.get(slug);
+  const data = await fetchJson('/data/product-details/' + slug + '.json').catch(() => ({}));
+  detailCache.set(slug, data);
+  return data;
+}
+
 export async function loadCatalog() {
   if (cache) return cache;
   const [list, cats, site] = await Promise.all([

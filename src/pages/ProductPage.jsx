@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, Share2, Check } from 'lucide-react';
-import { useCatalog } from '../lib/catalog';
+import { useCatalog, loadProductDetail } from '../lib/catalog';
 import { useSeo, useJsonLd, siteOrigin } from '../lib/seo';
 import Breadcrumb from '../components/common/Breadcrumb';
 import ProductCard from '../components/common/ProductCard';
@@ -45,9 +45,25 @@ export default function ProductPage() {
   const { catalog, loading, error } = useCatalog();
   const [pic, setPic] = useState(0);
   useEffect(() => { setPic(0); }, [params.slug]);
-  const p = catalog ? catalog.byProdSlug(params.slug) : null;
+  const base = catalog ? catalog.byProdSlug(params.slug) : null;
+  const alias = catalog && !base ? catalog.aliasOf(params.slug) : null;
+
+  // Detail fields live in their own file now; merge them onto the list record.
+  const [detail, setDetail] = useState(null);
+  useEffect(() => {
+    let on = true;
+    setDetail(null);
+    if (base) loadProductDetail(base.s).then(d => { if (on) setDetail(d); });
+    return () => { on = false; };
+  }, [base]);
+  // Memoised so the merged record keeps a stable identity; otherwise every
+  // render makes a new object and the JSON-LD effect below rebuilds each time.
+  const p = useMemo(
+    () => (base && detail ? { ...base, ...detail } : base),
+    [base, detail]
+  );
+
   const seoCat = p && catalog ? (p.c ? catalog.byCatSlug(p.c) : catalog.byCatSlug(p.g)) : null;
-  const alias = catalog && !p ? catalog.aliasOf(params.slug) : null;
   useSeo({
     title: p ? p.m + ' ' + p.n + (seoCat ? ' — ' + seoCat.label : '') + ' | ZHENGBA' : undefined,
     desc: p ? (p.descList && p.descList.length ? p.descList.slice(0, 2).join('. ') : (p.n + ' ' + p.m + ' by ZHENGBA' + (seoCat ? ', ' + seoCat.label : ''))) : undefined,
@@ -223,19 +239,6 @@ export default function ProductPage() {
         </section>
       ) : null}
 
-      <script type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'http://schema.org',
-            '@type': 'Product',
-            name: p.n + ' ' + p.m,
-            sku: p.m,
-            brand: { '@type': 'Brand', name: 'ZHENGBA' },
-            image: [siteOrigin() + (p.img && p.img[0] ? p.img[0] : '/assets/images/placeholder.svg')],
-            category: seoCat ? seoCat.label : undefined,
-            description: p.descList && p.descList.length ? p.descList.slice(0, 2).join('. ') : p.n + ' ' + p.m + ' by ZHENGBA',
-          }),
-        }} />
       <CtaBand />
     </>
   );
