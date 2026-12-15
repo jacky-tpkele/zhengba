@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+catalog-data/
+# Mirrored from ../../public/assets at build time by scripts/sync-data.mjs
+public/assets/
+.env.local
+.env*.local
+*.log

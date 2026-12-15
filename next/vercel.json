@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/news", "destination": "/blog", "permanent": true },
+    { "source": "/news/:path*", "destination": "/blog/:path*", "permanent": true },
+
+    { "source": "/products/angle-valve-zb5556-1-2-1-2-1-2-1445", "destination": "/products/angle-valve-zb5556-1-2-1-2-1-2", "permanent": true },
+    { "source": "/products/basin-faucet-zb18760-1-1183", "destination": "/products/basin-faucet-zb18760-1", "permanent": true },
+    { "source": "/products/basin-faucet-zb18763-1-1189", "destination": "/products/basin-faucet-zb18763-1", "permanent": true },
+    { "source": "/products/basin-faucet-zb18754-1-1175", "destination": "/products/basin-faucet-zb18754-1", "permanent": true },
+    { "source": "/products/basin-faucet-zb18759-1-1181", "destination": "/products/basin-faucet-zb18759-1", "permanent": true },
+    { "source": "/products/basin-faucet-zb18761-1-1410", "destination": "/products/basin-faucet-zb18761-1", "permanent": true },
+    { "source": "/products/basin-faucet-zb18761-1-1180", "destination": "/products/basin-faucet-zb18761-1", "permanent": true },
+    { "source": "/products/basin-faucet-zb18779-1-1207", "destination": "/products/basin-faucet-zb18779-1", "permanent": true },
+    { "source": "/products/kitchen-faucet-zb18755-5-1178", "destination": "/products/kitchen-faucet-zb18755-5", "permanent": true },
+    { "source": "/products/basin-faucet-zb18750-1-1179", "destination": "/products/basin-faucet-zb18750-1", "permanent": true },
+    { "source": "/products/long-floor-drain-zb7246-1058", "destination": "/products/long-floor-drain-zb7246", "permanent": true },
+    { "source": "/products/lift-shower-set-zb16166-1423", "destination": "/products/lift-shower-set-zb16166", "permanent": true },
+    { "source": "/products/shower-set-zb16068-1072", "destination": "/products/shower-set-zb16068", "permanent": true }
+  ]
+}
